@@ -125,7 +125,7 @@ Napi::Number Open(const Napi::CallbackInfo& info) {
         
     // 1. Check arguments
     if (info.Length() < 2 || !info[1].IsString()) {
-        baud_rate = BAUD_RATE;
+        baud_rate = "9600";
     } else {
         baud_rate = info[1].As<Napi::String>().Utf8Value();
     }
