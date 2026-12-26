@@ -13,7 +13,7 @@
 // Define the serial port device file path
 // NOTE: Change this to your actual serial port (e.g., "/dev/ttyACM0" or "COM3" equivalent)
 #define SERIAL_PORT "/dev/ttyUSB0"
-#define BAUD_RATE B9600
+#define BAUD_RATE "9600"
 #define BUFFER_SIZE 128
 
 // multiply these to times each other
@@ -125,7 +125,7 @@ Napi::Number Open(const Napi::CallbackInfo& info) {
         
     // 1. Check arguments
     if (info.Length() < 2 || !info[1].IsString()) {
-        baud_rate = "9600";
+        baud_rate = BAUD_RATE;
     } else {
         baud_rate = info[1].As<Napi::String>().Utf8Value();
     }
