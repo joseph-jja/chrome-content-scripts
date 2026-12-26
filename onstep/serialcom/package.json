@@ -12,6 +12,6 @@
   "license": "ISC",
   "devDependencies": {
     "node-addon-api": "8.5.0",
-    "node-gyp": "11.4.2"
+    "node-gyp": "13.2.0"
   }
 }

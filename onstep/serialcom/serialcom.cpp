@@ -104,7 +104,7 @@ int configure_port(int fd, speed_t speed) {
         return -1;
     }
 
-    printf("Serial port configured successfully at %d baud.\n", BAUD_RATE);
+    printf("Serial port configured successfully at %s baud.\n", BAUD_RATE);
     return 0;
 }
 
