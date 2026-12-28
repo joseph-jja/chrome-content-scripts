@@ -3,7 +3,7 @@
 
 ### To build and run this, follow these steps
 * git clone this repo
-* install nodejs if you do not have it installed already, nodejs 18 or later is better
+* install nodejs if you do not have it installed already, nodejs 24 or later is better
 * cd chrome-content-scripts/onstep/serialcom
   * serialcom is a node C library designed specifically for talking to onstep and understands the protocol
 * npm ci
