@@ -11,10 +11,6 @@ const TOTAL_READ_TRY_TIME = MAX_READ_COUNT * READ_SLEEP_DELAY * 1000;
 
 export default class SocketConnection extends DeviceConnection {
 
-    #terminatorCharacter = undefined;
-    #maxReadLength = undefined;
-    #isBinary = false;
-
     #readLimitMaxCount = 10;
     #readCount = 0;
 
@@ -69,16 +65,21 @@ export default class SocketConnection extends DeviceConnection {
                 return reject('Not connected!');
             }
 
-            this.#isBinary = isBinary;
-
-            this.#terminatorCharacter = terminatorCharacter;
-
-            this.#maxReadLength = maxReadLength;
-
-            console.log(`Command: ${command} Binary: ${this.#isBinary} Has Response: ${hasResponse} Termination Character: ${this.#terminatorCharacter}.`);
+            console.log(`Command: ${command} Binary: ${isBinary} Has Response: ${hasResponse} Termination Character: ${terminatorCharacter}.`);
 
             if (hasResponse) {
 
+                let timerId = -1;
+
+                this.#readCount = 0;
+
+                const readDone = () => {
+                    this.off(errorHandler);
+                    if (timerId > -1) {
+                        clearTimeout(timerId);
+                    }
+                };
+                
                 const sendHandler = msg => {
                     const results = msg.toString();
                     const readLimitExceeded = this.#readCount > this.#readLimitMaxCount;
@@ -95,18 +96,18 @@ export default class SocketConnection extends DeviceConnection {
     
                     const cdata = this.data.join('').trim();
     
-                    if (this.#isBinary && cdata.length > 0) {
-                        this.off(errorHandler);
-                        this.emit('readEnd');
-                    } else if (this.#terminatorCharacter && cdata.includes(this.#terminatorCharacter)) {
-                        this.off(errorHandler);
-                        this.emit('readEnd');
-                    } else if (this.#maxReadLength && Number.isInteger(this.#maxReadLength) && cdata.length >= this.#maxReadLength) {
-                        this.off(errorHandler);
-                        this.emit('readEnd');
+                    if (isBinary && cdata.length > 0) {
+                        readDone();
+                        returm resolve(this.data.join(''));
+                    } else if (terminatorCharacter && cdata.includes(terminatorCharacter)) {
+                        readDone();
+                        returm resolve(this.data.join(''));
+                    } else if (maxReadLength && Number.isInteger(maxReadLength) && cdata.length >= maxReadLength) {
+                        readDone();
+                        returm resolve(this.data.join(''));
                     } else if (readLimitExceeded) {
-                        this.off(errorHandler);
-                        this.emit('readEnd', new Error('Read count limit exceeded!'));
+                        readDone();
+                        return reject(new Error('Read count limit exceeded!'));
                     }
                 };
 
@@ -119,26 +120,14 @@ export default class SocketConnection extends DeviceConnection {
                     
                 this.device.once('error', errorHandler);
 
-                this.#readCount = 0;
-                let timerId = -1;
-                const handler = (msg) => {
-                    if (timerId > -1) {
-                        clearTimeout(timerId);
-                    }
-                    if (msg) { 
-                        return reject(msg);
-                    }
-                    return resolve(this.data.join(''));
-                };
-                this.once('readEnd', handler);
                 timerId = setTimeout(() => {
-                    this.off('readEnd', handler);
-                    return resolve(this.data.join(''));
+                    readDone();
+                    return errorHandler('Timeout exceeded');
                 }, this.#readTimeLimit);
-            }
 
-            this.device.write(command);
-            if (!hasResponse) {
+                this.device.write(command);
+            } else {
+                this.device.write(command);
                 return resolve('no reply');
             }
         });
