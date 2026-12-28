@@ -42,41 +42,21 @@ export default class SocketConnection extends DeviceConnection {
                 return reject('Invalid host and or port!');
             }
             this.device = new Socket();
-            this.device.connect(port, host, () => {
+
+            const connectHandler = () => {
                 this.connected = true;
-                return resolve('Success');
+                this.off(errorHandler);
+                return resolve('Success: 200');
             });
 
-            this.device.on('error', (err) => {
-                this.emit('readEnd', err);
+            const errorHandler = err => {
+                this.off(connectHandler);
+                return reject('ERROR: ' + err?.message ?? 'Unknown);
             });
+            
+            this.device.connect(port, host, connectHandler);
 
-            this.device.on('data', msg => {
-                const results = msg.toString();
-                const readLimitExceeded = this.#readCount > this.#readLimitMaxCount;
-                this.#readCount++;
-                if (results.trim().length === 0) {
-                    console.log('No data!');
-                    if (readLimitExceeded) {
-                        this.emit('readEnd', new Error('Read count limit exceeded!'));
-                    }
-                    return;
-                }
-                
-                this.data.push(results);
-
-                const cdata = this.data.join('').trim();
-
-                if (this.#isBinary && cdata.length > 0) {
-                    this.emit('readEnd');
-                } else if (this.#terminatorCharacter && cdata.includes(this.#terminatorCharacter)) {
-                    this.emit('readEnd');
-                } else if (this.#maxReadLength && Number.isInteger(this.#maxReadLength) && cdata.length >= this.#maxReadLength) {
-                    this.emit('readEnd');
-                } else if (readLimitExceeded) {
-                    this.emit('readEnd', new Error('Read count limit exceeded!'));
-                }
-            });
+            this.device.once('error', errorHandler);
         });
     }
 
@@ -98,6 +78,47 @@ export default class SocketConnection extends DeviceConnection {
             console.log(`Command: ${command} Binary: ${this.#isBinary} Has Response: ${hasResponse} Termination Character: ${this.#terminatorCharacter}.`);
 
             if (hasResponse) {
+
+                const sendHandler = msg => {
+                    const results = msg.toString();
+                    const readLimitExceeded = this.#readCount > this.#readLimitMaxCount;
+                    this.#readCount++;
+                    if (results.trim().length === 0) {
+                        console.log('No data!');
+                        if (readLimitExceeded) {
+                            this.emit('readEnd', new Error('Read count limit exceeded!'));
+                        }
+                        return;
+                    }
+                    
+                    this.data.push(results);
+    
+                    const cdata = this.data.join('').trim();
+    
+                    if (this.#isBinary && cdata.length > 0) {
+                        this.off(errorHandler);
+                        this.emit('readEnd');
+                    } else if (this.#terminatorCharacter && cdata.includes(this.#terminatorCharacter)) {
+                        this.off(errorHandler);
+                        this.emit('readEnd');
+                    } else if (this.#maxReadLength && Number.isInteger(this.#maxReadLength) && cdata.length >= this.#maxReadLength) {
+                        this.off(errorHandler);
+                        this.emit('readEnd');
+                    } else if (readLimitExceeded) {
+                        this.off(errorHandler);
+                        this.emit('readEnd', new Error('Read count limit exceeded!'));
+                    }
+                });
+
+                const errorHandler = err => {
+                    this.off(sendHandler);
+                    return reject('ERROR: ' + err?.message ?? 'Unknown);
+                });
+
+                this.device.on('data', sendHandler);
+                    
+                this.device.once('error', errorHandler);
+
                 this.#readCount = 0;
                 let timerId = -1;
                 const handler = (msg) => {
