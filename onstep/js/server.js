@@ -9,8 +9,6 @@ import {
 } from 'electron';
 import express from 'express';
 
-import SerialPort from '#server/api/SerialPort.js';
-import SocketConnection from '#server/api/SocketConnection.js';
 import {
     LISTEN_PORT,
     ASTRONOMY_API
@@ -21,8 +19,8 @@ import {
 } from '#server/utils/jsonUtils.js';
 import checkCommandsWithNoReply from '#server/data/noReplayCommands.js';
 import getListOfVisibleStars from '#server/utils/getVisibleStars.js';
-import * as connection from '#server/routes/connection.js'
-import getStarView from '#server/routes/getStarView.js'
+import * as connection from '#server/routes/connection.js';
+import getStarView from '#server/routes/getStarView.js';
 
 const basedir = process.cwd();
 
@@ -37,7 +35,6 @@ const menu = Menu.buildFromTemplate([{
                 title: 'About',
                 message: 'OnStep/OnStepX desktop control app'
             });
-            disconnect
         }
     }, {
         role: 'quit'
@@ -57,29 +54,7 @@ const menu = Menu.buildFromTemplate([{
 }]);
 Menu.setApplicationMenu(menu);
 
-const args = process.argv;
-let enableDebug = false;
-args.forEach(arg => {
-    if (arg === '--enableDebug') {
-        enableDebug = true;
-    }
-});
-
-const CONFIG_DATA = {};
-
-const CONFIG_JSON = `${basedir}/js/config.json`;
-try {
-    const configData = fs.readFileSync(CONFIG_JSON);
-    const jsonConfigData = JSON.parse(configData);
-    Object.keys(jsonConfigData).forEach(item => {
-        if (item !== 'ApplicationID' && item !== 'SecretID') {
-            CONFIG_DATA[item] = jsonConfigData[item];
-        }
-    });
-} catch (e) {
-    console.error('No config found. Some functionality will be disabled!');
-    console.error(e?.message);
-}
+const enableDebug = process.argv.includes('--enableDebug');
 
 const createWindow = () => {
     // define the window as a let so we can null it out later
@@ -94,10 +69,6 @@ const createWindow = () => {
     });
 
     win.loadFile(`${basedir}/pages/index.html`);
-
-    win.on('close', (event) => {
-        process.exit(0);
-    });
 
     win.on('closed', () => {
         win = null;
@@ -123,10 +94,8 @@ ipcMain.on('close', () => {
     app.quit();
 });
 
-app.on('window-all-closed', () => {
-    if (Connection?.isConnected()) {
-        Connection.disconnect();
-    }
+app.on('window-all-closed', async () => {
+    await connection.disconnect();
     if (process.platform !== 'darwin') {
         app.quit();
     }
@@ -140,7 +109,7 @@ server.get('/setup', (req, res) => {
         connectionOptions.host = host;
         connectionOptions.port = port;
         console.log('Will try to use host: ', host, ' and port: ', port);
-    } else if (commandOption.startsWith('/dev/')) {
+    } else if (commandOption && commandOption.startsWith('/dev/')) {
         connectionOptions.device = commandOption;
         console.log('Will try to use tty device: ', commandOption);
     }
@@ -159,7 +128,10 @@ server.get('/command', (req, res) => {
     // client needs to tell us some things
     const command = decodeURIComponent(req.query?.command || '');
     const isBoolean = safeParse(req.query?.isBoolean);
-    const hasResponse = safeParse(req.query?.hasResponse);
+    const parsedHasResponse = safeParse(req.query?.hasResponse);
+    const hasResponse = parsedHasResponse !== undefined
+        ? parsedHasResponse
+        : !checkCommandsWithNoReply(command);
     const terminatorCharacter = req.query?.terminatorCharacter;
     const maxReadLength = req.query?.maxReadLength;
 
@@ -174,8 +146,8 @@ server.get('/command', (req, res) => {
     });
 });
 
-server.get('/disconnect', (req, res) => {
-    connection.disconnect();
+server.get('/disconnect', async (req, res) => {
+    await connection.disconnect();
     res.send('Disconnected!');
 });
 
@@ -188,13 +160,10 @@ server.get('/listofknownstars', (req, res) => {
     const longitude = req.query?.longitude;
 
     getListOfVisibleStars(latitude, longitude).then(results => {
-        //console.log('got ', results);
-        res.writeHead(200);
-        res.end(safeStringify(results));
+        res.status(200).send(safeStringify(results));
     }).catch(err => {
         console.error('Error:', err);
-        res.writeHead(500);
-        res.end(err?.message);
+        res.status(500).send(err?.message || String(err));
     });
 });
 
@@ -205,17 +174,13 @@ server.get('/listofstars', (req, res) => {
     const longitude = req.query?.longitude;
     const ra = req.query?.ra;
     const dec = req.query?.dec;
-    
+
     getStarView(ASTRONOMY_API, authToken,
         latitude, longitude, ra, dec).then(async resp => {
         const results = await resp.text();
-        res.writeHead(200);
-        res.end(results);
-        //console.log('Success ', results);
+        res.status(200).send(results);
     }).catch(e => {
-        res.writeHead(500);
-        res.end(e);
-        //console.log('Failed ', e);
+        res.status(500).send(e?.message || String(e));
     });
 });
 
