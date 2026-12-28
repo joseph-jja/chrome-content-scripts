@@ -51,7 +51,7 @@ export default class SocketConnection extends DeviceConnection {
 
             const errorHandler = err => {
                 this.off(connectHandler);
-                return reject('ERROR: ' + err?.message ?? 'Unknown);
+                return reject('ERROR: ' + err?.message ?? 'Unknown');
             };
             
             this.device.connect(port, host, connectHandler);
@@ -112,7 +112,7 @@ export default class SocketConnection extends DeviceConnection {
 
                 const errorHandler = err => {
                     this.off(sendHandler);
-                    return reject('ERROR: ' + err?.message ?? 'Unknown);
+                    return reject('ERROR: ' + err?.message ?? 'Unknown');
                 };
 
                 this.device.on('data', sendHandler);
