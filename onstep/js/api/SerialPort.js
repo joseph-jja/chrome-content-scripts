@@ -1,14 +1,9 @@
 import DeviceConnection from '#server/api/DeviceConnection.js';
-import checkZeroResponse from '#server/data/zeroOneReply.js';
-import checkAsterickResponse from '#server/data/checkAsterickResponse.js';
 
 // so node modules can only use require
 import {
     createRequire
 } from 'module';
-import {
-    resolve as pathResolve
-} from 'node:path';
 const require = createRequire(import.meta.url);
 
 const basedir = process.cwd();
@@ -18,18 +13,31 @@ const TIMEOUT = 1500;
 
 export default class SerialPort extends DeviceConnection {
 
+    #readTimeLimit = TIMEOUT;
+
     constructor() {
         super();
     }
 
-    connect(options) {
+    setReadTimeLimit(limit) {
+        if (isNaN(limit) || limit <= 0) {
+            return;
+        }
+        this.#readTimeLimit = Number(limit);
+    }
+
+    connect(options = {}) {
         return new Promise((resolve, reject) => {
             const {
                 usbDevice,
-                baudRate = 'B9600'
+                baudRate = '9600'
             } = options;
             if (!usbDevice) {
                 return reject('Invalid tty device!');
+            }
+
+            if (this.device || this.isConnected()) {
+                return reject('Already connected!');
             }
 
             // sync code
@@ -52,6 +60,15 @@ export default class SerialPort extends DeviceConnection {
 
         return new Promise((resolve, reject) => {
 
+            if (!this.device || !this.isConnected()) {
+                return reject('Not connected!');
+            }
+
+            const parsedMaxLen = (maxReadLength !== undefined && maxReadLength !== null && maxReadLength !== '')
+                ? Number(maxReadLength)
+                : NaN;
+            const validMaxLen = Number.isInteger(parsedMaxLen) && parsedMaxLen > 0 ? parsedMaxLen : 0;
+
             const writtenByteCount = this.device.write(command);
             if (writtenByteCount <= 0) {
                 return reject(writtenByteCount);
@@ -63,43 +80,62 @@ export default class SerialPort extends DeviceConnection {
                 return resolve('no reply');
             }
 
-            try {
+            let settled = false;
+            const timerId = setTimeout(() => {
+                if (settled) return;
+                settled = true;
+                return reject('ERROR: Timeout exceeded');
+            }, this.#readTimeLimit);
 
-                if (isBinary) {
-                    const data = this.device.read(true);
-                    return resolve(data);
-                } else if (terminatorCharacter) {
-                    if (maxReadLength) {
-                        const data = this.device.read(false, terminatorCharacter, maxReadLength);
-                        return resolve(data);
-                    } else {
-                        const data = this.device.read(false, terminatorCharacter);
-                        return resolve(data);
-                    }
-                } else
-                if (maxReadLength) {
-                    const data = this.device.read(false, undefined, maxReadLength);
-                    return resolve(data);
-                } else {
-                    const data = this.device.read(false);
-                    return resolve(data);
+            const finishResolve = data => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timerId);
+                if (!data || data.length === 0) {
+                    return reject('ERROR: Timeout exceeded');
                 }
+                return resolve(data);
+            };
+
+            const finishReject = err => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timerId);
+                return reject(err);
+            };
+
+            try {
+                let data;
+                if (isBinary) {
+                    data = this.device.read(true);
+                } else if (terminatorCharacter) {
+                    data = validMaxLen
+                        ? this.device.read(false, terminatorCharacter, validMaxLen)
+                        : this.device.read(false, terminatorCharacter);
+                } else if (validMaxLen) {
+                    data = this.device.read(false, undefined, validMaxLen);
+                } else {
+                    data = this.device.read(false);
+                }
+                return finishResolve(data);
             } catch (e) {
-                return reject(e);
+                return finishReject(e);
             }
         });
     }
 
     disconnect() {
         return new Promise((resolve, reject) => {
-            if (!this.device && !this.isConnected()) {
+            if (!this.device || !this.isConnected()) {
                 return reject('Not connected!');
             }
-            this.device.close();
+            const closeCode = this.device.close();
             this.device = undefined;
             this.connected = false;
-            this.connected = false;
-            resolve('Closed');
+            if (closeCode < 0) {
+                return reject('ERROR: ' + closeCode);
+            }
+            return resolve('Closed');
         });
     }
 }
