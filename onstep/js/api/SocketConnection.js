@@ -47,12 +47,12 @@ export default class SocketConnection extends DeviceConnection {
                 this.connected = true;
                 this.off(errorHandler);
                 return resolve('Success: 200');
-            });
+            };
 
             const errorHandler = err => {
                 this.off(connectHandler);
                 return reject('ERROR: ' + err?.message ?? 'Unknown);
-            });
+            };
             
             this.device.connect(port, host, connectHandler);
 
@@ -108,12 +108,12 @@ export default class SocketConnection extends DeviceConnection {
                         this.off(errorHandler);
                         this.emit('readEnd', new Error('Read count limit exceeded!'));
                     }
-                });
+                };
 
                 const errorHandler = err => {
                     this.off(sendHandler);
                     return reject('ERROR: ' + err?.message ?? 'Unknown);
-                });
+                };
 
                 this.device.on('data', sendHandler);
                     
