@@ -1,10 +1,27 @@
 const COMMANDS_WITH_ASTERIC_END_REPLY = [
-    ':Gr#',
-    ':Gd#',
-    ':GZ#',
+    ':Gg#',
+    ':GgH#',
+    ':Gt#',
+    ':GtH#',
     ':GA#',
+    ':GAH#',
     ':GD#',
-    ':GR#'
+    ':GDH#',
+    ':GZ#',
+    ':GZH#',
+    ':GX40#',
+    ':GX41#',
+    ':Gd#',
+    ':GdH#',
+    ':Gal#',
+    ':GaH#',
+    ':Gz#',
+    ':GzH#',
+    ':GX0B#',
+    ':GX0D#',
+    ':Gh#',
+    ':Go#',
+    ':rG#'
 ];
 
 

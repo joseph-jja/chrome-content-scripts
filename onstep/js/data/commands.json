@@ -1,574 +1,1582 @@
 {
-    ":SCMM/DD/YY#": {
-        "description": "Set date",
+    ":SBB#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 460800 baud"
+    },
+    ":SBA#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 230400 baud"
+    },
+    ":SB0#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 115200 baud"
+    },
+    ":SB1#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 56700 baud"
+    },
+    ":SB2#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 38400 baud"
+    },
+    ":SB3#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 28800 baud"
+    },
+    ":SB4#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 19200 baud"
+    },
+    ":SB5#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 14400 baud"
+    },
+    ":SB6#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 9600 baud"
+    },
+    ":SB7#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 4800 baud"
+    },
+    ":SB8#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 2400 baud"
+    },
+    ":SB9#": {
+        "description": "Set serial baud rate",
+        "reply": "Reply: 1 then switches to 1200 baud"
+    },
+    ":GE#": {
+        "description": "Get last command error code",
+        "reply": "Reply: CC#"
+    },
+    "<0x06>": {
+        "description": "Raw LX200 ACK query; the buffer maps it to :Gw# for subsystem dispatch",
+        "reply": "Reply: One character, no #"
+    },
+    ":B+#": {
+        "description": "Increase reticle brightness",
+        "reply": "Reply: [none]"
+    },
+    ":B-#": {
+        "description": "Decrease reticle brightness",
+        "reply": "Reply: [none]"
+    },
+    ":ECtext#": {
+        "description": "Echo text to debug output. _ becomes space, trailing & becomes newline.",
+        "reply": "Reply: [none]"
+    },
+    ":ERESET#": {
+        "description": "Reset the MCU",
+        "reply": "Reply: [none]"
+    },
+    ":ENVRESET#": {
+        "description": "Mark NV storage to be cleared on next boot",
+        "reply": "Reply: text"
+    },
+    ":ESPFLASH#": {
+        "description": "Put addon/ESP device into firmware flashing mode when supported",
+        "reply": "Reply: 1/none depending on build path"
+    },
+    ":GVD#": {
+        "description": "Firmware build date",
+        "reply": "Reply: MTH DD YYYY#"
+    },
+    ":GVM#": {
+        "description": "Firmware name plus version",
+        "reply": "Reply: name version#"
+    },
+    ":GVN#": {
+        "description": "Firmware version number",
+        "reply": "Reply: M.mm...#"
+    },
+    ":GVP#": {
+        "description": "Product name",
+        "reply": "Reply: name#"
+    },
+    ":GVT#": {
+        "description": "Firmware build time",
+        "reply": "Reply: HH:MM:SS#"
+    },
+    ":GVC#": {
+        "description": "Firmware config/product description",
+        "reply": "Reply: string#"
+    },
+    ":GVH#": {
+        "description": "Firmware hardware/pinmap string",
+        "reply": "Reply: string#"
+    },
+    ":GX9A#": {
+        "description": "Ambient temperature in C",
+        "reply": "Reply: sn.n#"
+    },
+    ":GX9B#": {
+        "description": "Pressure in mbar",
+        "reply": "Reply: n.n#"
+    },
+    ":GX9C#": {
+        "description": "Relative humidity in percent",
+        "reply": "Reply: n.n#"
+    },
+    ":GX9E#": {
+        "description": "Dew point in C",
+        "reply": "Reply: sn.n#"
+    },
+    ":GX9F#": {
+        "description": "MCU temperature in C",
+        "reply": "Reply: n# or 0"
+    },
+    ":SX9A,sn.n#": {
+        "description": "Set ambient temperature",
         "reply": "Reply: 0 or 1"
     },
-    ":GC#": {
-        "description": "Get date",
-        "reply": "Reply: MM/DD/YY#"
+    ":SX9B,n.n#": {
+        "description": "Set pressure",
+        "reply": "Reply: 0 or 1"
     },
-    ":SLHH:MM:SS#": {
-        "description": "Set time (Local)",
+    ":SX9C,n.n#": {
+        "description": "Set humidity",
         "reply": "Reply: 0 or 1"
     },
     ":Ga#": {
-        "description": "Get time (Local, 12hr format)",
+        "description": "Local standard time, 12-hour format",
         "reply": "Reply: HH:MM:SS#"
     },
-    ":GL#": {
-        "description": "Get time (Local, 24hr format)",
-        "reply": "Reply: HH:MM:SS#"
+    ":GC#": {
+        "description": "Local standard calendar date",
+        "reply": "Reply: MM/DD/YY#"
     },
-    ":SSHH:MM:SS#": {
-        "description": "Set time (Sidereal)",
-        "reply": "Reply: 0 or 1"
-    },
-    ":GS#": {
-        "description": "Get time (Sidereal)",
-        "reply": "Reply: HH:MM:SS#"
-    },
-    ":SGsHH#": {
-        "description": "Set UTC Offset(for current site)",
-        "reply": "Reply: 0 or 1"
+    ":Gc#": {
+        "description": "Local time format indicator",
+        "reply": "Reply: 24#"
     },
     ":GG#": {
-        "description": "Get UTC Offset(for current site)",
-        "reply": "Reply: sHH#"
-    },
-    ":StsDD*MM#": {
-        "description": "Set Latitude (for current site)",
-        "reply": "Reply: 0 or 1"
-    },
-    ":Gt#": {
-        "description": "Get Latitude (for current site)",
-        "reply": "Reply: sDD*MM#"
-    },
-    ":SgDDD*MM#": {
-        "description": "Set Longitude (for current site)",
-        "reply": "Reply: 0 or 1"
+        "description": "UTC offset to add to local time to get UT1",
+        "reply": "Reply: sHH:MM#"
     },
     ":Gg#": {
-        "description": "Get Longitude (for current site)",
-        "reply": "Reply: DDD*MM#"
+        "description": "Current longitude",
+        "reply": "Reply: sDDD*MM#"
     },
-    ":SMsss...#": {
-        "description": "Set site 0 name",
-        "reply": "Reply: 0 or 1"
+    ":GgH#": {
+        "description": "Longitude, highest precision",
+        "reply": "Reply: sDDD*MM:SS.SSS#"
     },
-    ":SNsss...#": {
-        "description": "Set site 1 name",
-        "reply": "Reply: 0 or 1"
+    ":GL#": {
+        "description": "Local standard time, 24-hour format",
+        "reply": "Reply: HH:MM:SS#"
     },
-    ":SOsss...#": {
-        "description": "Set site 2 name",
-        "reply": "Reply: 0 or 1"
-    },
-    ":SPsss...#": {
-        "description": "Set site 3 name",
-        "reply": "Reply: 0 or 1"
+    ":GLH#": {
+        "description": "Local standard time, highest precision",
+        "reply": "Reply: HH:MM:SS.SSSS#"
     },
     ":GM#": {
-        "description": "Get site 0 name",
-        "reply": "Reply: sss...#"
+        "description": "Site 1 name",
+        "reply": "Reply: string#"
     },
     ":GN#": {
-        "description": "Get site 1 name",
-        "reply": "Reply: sss...#"
+        "description": "Site 2 name",
+        "reply": "Reply: string#"
     },
     ":GO#": {
-        "description": "Get site 2 name",
-        "reply": "Reply: sss...#"
+        "description": "Site 3 name",
+        "reply": "Reply: string#"
     },
     ":GP#": {
-        "description": "Get site 3 name",
-        "reply": "Reply: sss...#"
+        "description": "Site 4 name",
+        "reply": "Reply: string#"
     },
-    ":Wn#": {
-        "description": "Select site n (0-3)",
+    ":GS#": {
+        "description": "Sidereal time",
+        "reply": "Reply: HH:MM:SS#"
+    },
+    ":GSH#": {
+        "description": "Sidereal time, highest precision",
+        "reply": "Reply: HH:MM:SS.ss#"
+    },
+    ":Gt#": {
+        "description": "Current latitude",
+        "reply": "Reply: sDD*MM#"
+    },
+    ":GtH#": {
+        "description": "Latitude, highest precision",
+        "reply": "Reply: sDD*MM:SS.SSS#"
+    },
+    ":Gv#": {
+        "description": "Elevation in meters",
+        "reply": "Reply: sn.n#"
+    },
+    ":GX80#": {
+        "description": "UT1 time",
+        "reply": "Reply: HH:MM:SS.ss#"
+    },
+    ":GX81#": {
+        "description": "UT1 date",
+        "reply": "Reply: MM/DD/YY#"
+    },
+    ":GX89#": {
+        "description": "Date/time ready status. 0 means ready, 1 means not ready.",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SCMM/DD/YY#": {
+        "description": "Set local date",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SCMM/DD/YYYY#": {
+        "description": "Set local date",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SGsHH#": {
+        "description": "Set UTC offset",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SGsHH:MM#": {
+        "description": "Set UTC offset. Comments indicate MM should be 00, 30, or 45.",
+        "reply": "Reply: 0 or 1"
+    },
+    ":Sg(s)DDD*MM#": {
+        "description": "Set longitude",
+        "reply": "Reply: 0 or 1"
+    },
+    ":Sg(s)DDD*MM:SS#": {
+        "description": "Set longitude",
+        "reply": "Reply: 0 or 1"
+    },
+    ":Sg(s)DDD*MM:SS.SSS#": {
+        "description": "Set longitude",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SLHH:MM:SS#": {
+        "description": "Set local time",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SLHH:MM:SS.SSS#": {
+        "description": "Set local time",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SMname#": {
+        "description": "Set site 1 name, max 15 chars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SNname#": {
+        "description": "Set site 2 name, max 15 chars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SOname#": {
+        "description": "Set site 3 name, max 15 chars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SPname#": {
+        "description": "Set site 4 name, max 15 chars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":StsDD*MM#": {
+        "description": "Set latitude",
+        "reply": "Reply: 0 or 1"
+    },
+    ":StsDD*MM:SS#": {
+        "description": "Set latitude",
+        "reply": "Reply: 0 or 1"
+    },
+    ":StsDD*MM:SS.SSS#": {
+        "description": "Set latitude",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SUs.s#": {
+        "description": "Set DUT1 correction in seconds, nominally -0.9 to +0.9",
+        "reply": "Reply: 0 or 1"
+    },
+    ":Svsn.n#": {
+        "description": "Set elevation in meters",
+        "reply": "Reply: 0 or 1"
+    },
+    ":W0# .. :W3#": {
+        "description": "Select active site slot",
         "reply": "Reply: [none]"
     },
-    ":SrHH:MM:SS#": {
-        "description": "Set target RA",
-        "reply": "*\tReply: 0 or 1"
-    },
-    ":Gr#": {
-        "description": "Get target RA",
-        "reply": "Reply: HH:MM:SS# *"
-    },
-    ":SdsDD:MM:SS#": {
-        "description": "Set target Dec",
-        "reply": "*\tReply: 0 or 1"
-    },
-    ":Gd#": {
-        "description": "Get target Dec",
-        "reply": "Reply: sDD*MM'SS# *"
-    },
-    ":SzDDD:MM:SS#": {
-        "description": "Set target Azm",
-        "reply": "*\tReply: 0 or 1"
-    },
-    ":SasDD:MM:SS#": {
-        "description": "Set target Alt",
-        "reply": "*\tReply: 0 or 1"
-    },
-    ":GR#": {
-        "description": "Get telescope RA",
-        "reply": "Reply: HH:MM:SS# *"
-    },
-    ":GD#": {
-        "description": "Get telescope Dec",
-        "reply": "Reply: sDD*MM'SS# *"
-    },
-    ":GZ#": {
-        "description": "Get telescope Azm",
-        "reply": "Reply: DDD*MM'SS# *"
+    ":W?#": {
+        "description": "Query active site slot",
+        "reply": "Reply: n#"
     },
     ":GA#": {
-        "description": "Get telescope Alt",
-        "reply": "Reply: sDD*MM'SS# *"
+        "description": "Current mount altitude",
+        "reply": "Reply: sDD*MM# or sDD*MM'SS#"
     },
-    ":ShsDD#": {
-        "description": "Set horizon limit",
-        "reply": "Reply: 0 or 1"
+    ":GAH#": {
+        "description": "Current mount altitude, highest precision",
+        "reply": "Reply: sDD*MM'SS.SSS#"
     },
-    ":GhsDD#": {
-        "description": "Get horizon limit",
-        "reply": "Reply: sDD#"
+    ":GD#": {
+        "description": "Current declination",
+        "reply": "Reply: sDD*MM# or sDD*MM:SS#"
     },
-    ":SoDD#": {
-        "description": "Set overhead limit",
-        "reply": "Reply: 0 or 1"
+    ":GDH#": {
+        "description": "Current declination, highest precision",
+        "reply": "Reply: sDD*MM:SS.SSS#"
     },
-    ":GoDD#": {
-        "description": "Get overhead limit",
-        "reply": "Reply: sDD#"
+    ":GR#": {
+        "description": "Current right ascension",
+        "reply": "Reply: HH:MM.T# or HH:MM:SS#"
     },
-    ":MS#": {
-        "description": "Move telescope (to current Equ target)",
-        "reply": "Reply: e *2"
-    },
-    ":MA#": {
-        "description": "Move telescope (to current Hor target)",
-        "reply": "Reply: e *2"
-    },
-    ":Q#": {
-        "description": "Stop telescope",
-        "reply": "Reply: [none]"
-    },
-    ":Me#": {
-        "description": "Move telescope east (at current rate)",
-        "reply": "Reply: [none]"
-    },
-    ":Mw#": {
-        "description": "Move telescope west (at current rate)",
-        "reply": "Reply: [none]"
-    },
-    ":Mn#": {
-        "description": "Move telescope north (at current rate)",
-        "reply": "Reply: [none]"
-    },
-    ":Ms#": {
-        "description": "Move telescope south (at current rate)",
-        "reply": "Reply: [none]"
-    },
-    ":Qe#": {
-        "description": "Stop moving east",
-        "reply": "Reply: [none]"
-    },
-    ":Qw#": {
-        "description": "Stop moving west",
-        "reply": "Reply: [none]"
-    },
-    ":Qn#": {
-        "description": "Stop moving north",
-        "reply": "Reply: [none]"
-    },
-    ":Qs#": {
-        "description": "Stop moving south",
-        "reply": "Reply: [none]"
-    },
-    ":Mgdnnnn#": {
-        "description": "Pulse guide (at current rate): d=n,s,e,w nnnn=time in mS (from 20 to 16399mS)",
-        "reply": "Reply: [none]"
-    },
-    ":RG#": {
-        "description": "Set rate to Guide",
-        "reply": "Reply: [none]"
-    },
-    ":RC#": {
-        "description": "Set rate to Centering",
-        "reply": "Reply: [none]"
-    },
-    ":RM#": {
-        "description": "Set rate to Move",
-        "reply": "Reply: [none]"
-    },
-    ":RS#": {
-        "description": "Set rate to Slew",
-        "reply": "Reply: [none]"
-    },
-    ":Rn#": {
-        "description": "Set rate to n (0-9)*3",
-        "reply": "Reply: [none]"
-    },
-    ":D#": {
-        "description": "Get distance bars (indicates slew)",
-        "reply": "Reply: \\0x7F#"
-    },
-    ":Gm#": {
-        "description": "Pier side",
-        "reply": "Reply: N#, E# or W#"
-    },
-    ":STdd.ddddd#": {
-        "description": "Set sidereal rate RA",
-        "reply": "Reply: 0 or 1"
+    ":GRH#": {
+        "description": "Current right ascension, highest precision",
+        "reply": "Reply: HH:MM:SS.SSSS#"
     },
     ":GT#": {
-        "description": "Get sidereal rate RA",
-        "reply": "Reply: dd.ddddd#"
+        "description": "Tracking rate in Hz, 0 if not tracking",
+        "reply": "Reply: n.nnnnn# or 0#"
     },
-    ":TQ#": {
-        "description": "Track sidereal rate RA (default)",
-        "reply": "Reply: [none]"
+    ":GZ#": {
+        "description": "Current azimuth",
+        "reply": "Reply: DDD*MM# or DDD*MM'SS#"
     },
-    ":TR#": {
-        "description": "Track sidereal rate reset",
-        "reply": "Reply: [none]"
+    ":GZH#": {
+        "description": "Current azimuth, highest precision",
+        "reply": "Reply: DDD*MM'SS.SSS#"
     },
-    ":T+#": {
-        "description": "Track rate increase 0.02Hz",
-        "reply": "Reply: [none]"
+    ":GXTD#": {
+        "description": "Tracking rate offset, Dec, arcsec per sidereal second",
+        "reply": "Reply: n.nnnnnnnn#"
     },
-    ":T-#": {
-        "description": "Track rate decrease 0.02Hz",
-        "reply": "Reply: [none]"
+    ":GXTR#": {
+        "description": "Tracking rate offset, RA, arcsec per sidereal second",
+        "reply": "Reply: n.nnnnnnnn#"
+    },
+    ":GX40#": {
+        "description": "Axis1 instrument angle",
+        "reply": "Reply: DDD*MM:SS#"
+    },
+    ":GX41#": {
+        "description": "Axis2 instrument angle",
+        "reply": "Reply: DDD*MM:SS#"
+    },
+    ":GX42#": {
+        "description": "Axis1 instrument angle in decimal degrees",
+        "reply": "Reply: n.nnnnnn#"
+    },
+    ":GX43#": {
+        "description": "Axis2 instrument angle in decimal degrees",
+        "reply": "Reply: n.nnnnnn#"
+    },
+    ":GX44#": {
+        "description": "Axis1 encoder count",
+        "reply": "Reply: n#"
+    },
+    ":GX45#": {
+        "description": "Axis2 encoder count",
+        "reply": "Reply: n#"
+    },
+    ":GXE4#": {
+        "description": "Axis1 steps per degree",
+        "reply": "Reply: n#"
+    },
+    ":GXE5#": {
+        "description": "Axis2 steps per degree",
+        "reply": "Reply: n#"
+    },
+    ":GXEE#": {
+        "description": "Mount coordinate mode (MOUNT_COORDS - 1)",
+        "reply": "Reply: 0#, 1#, ..."
+    },
+    ":GXEF#": {
+        "description": "Axis2 tangent-arm presence flag",
+        "reply": "Reply: 1 or 0"
+    },
+    ":GXEG#": {
+        "description": "Axis1 sector-gear presence flag",
+        "reply": "Reply: 1 or 0"
+    },
+    ":GXEM#": {
+        "description": "Saved mount type selection (effective after restart)",
+        "reply": "Reply: n#"
+    },
+    ":GXF3#": {
+        "description": "Axis1 step frequency",
+        "reply": "Reply: sn.nnnnnn#"
+    },
+    ":GXF4#": {
+        "description": "Axis2 step frequency",
+        "reply": "Reply: sn.nnnnnn#"
+    },
+    ":GXFA#": {
+        "description": "Reported workload placeholder",
+        "reply": "Reply: 50%#"
+    },
+    ":GXFF#": {
+        "description": "Axis1 index position",
+        "reply": "Reply: n.nnnnnn#"
+    },
+    ":GXFG#": {
+        "description": "Axis2 index position",
+        "reply": "Reply: n.nnnnnn#"
+    },
+    ":STn.n#": {
+        "description": "Set tracking rate in Hz. 0 stops tracking.",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SEO#": {
+        "description": "Save absolute encoder origin, or initialize mount coordinate memory at home, when supported; see soft-limits-disabled motion safety",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX40,n#": {
+        "description": "Stage encoder axis1 angle in degrees",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX41,n#": {
+        "description": "Stage encoder axis2 angle in degrees",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX42,1#": {
+        "description": "Sync mount from staged encoder axis values",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX43,0#": {
+        "description": "Allow SWS to control sync mode",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX44,deg1,deg2[a]#": {
+        "description": "Stage and sync both encoder axes, append a when both SWS encoder values are absolute and trusted",
+        "reply": "Reply: 0 or 1"
+    },
+    ":GXSGn#": {
+        "description": "Live TMC StallGuard load/detection telemetry for supported axis n, when built in",
+        "reply": "Reply: sg,trip,badMs,armed,latched#"
+    },
+    ":SXEM,n#": {
+        "description": "Set mount type for next restart: 0 default, 1 GEM, 2 FORK, 3 ALTAZM, 5 TRACKER; TRACKER requires MOUNT_TRACKER ON (validated at compile time); see Tracker mode",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXTD,n.n#": {
+        "description": "Set Dec tracking rate offset, arcsec per sidereal second",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXTR,n.n#": {
+        "description": "Set RA tracking rate offset, arcsec per sidereal second",
+        "reply": "Reply: 0 or 1"
     },
     ":TS#": {
-        "description": "Track solar rate RA",
-        "reply": "Reply: [none]"
-    },
-    ":TL#": {
-        "description": "Track lunar rate RA",
+        "description": "Solar tracking rate",
         "reply": "Reply: [none]"
     },
     ":TK#": {
-        "description": "Track king rate RA",
+        "description": "King tracking rate",
+        "reply": "Reply: [none]"
+    },
+    ":TL#": {
+        "description": "Lunar tracking rate",
+        "reply": "Reply: [none]"
+    },
+    ":TQ#": {
+        "description": "Sidereal tracking rate",
+        "reply": "Reply: [none]"
+    },
+    ":T+#": {
+        "description": "Increase master sidereal clock by 0.02 Hz",
+        "reply": "Reply: [none]"
+    },
+    ":T-#": {
+        "description": "Decrease master sidereal clock by 0.02 Hz",
+        "reply": "Reply: [none]"
+    },
+    ":TR#": {
+        "description": "Reset master sidereal clock",
         "reply": "Reply: [none]"
     },
     ":Te#": {
-        "description": "Tracking enable",
+        "description": "Enable tracking",
         "reply": "Reply: 0 or 1"
     },
     ":Td#": {
-        "description": "Tracking disable",
+        "description": "Disable tracking",
+        "reply": "Reply: 0 or 1"
+    },
+    ":To#": {
+        "description": "Enable full compensation model",
         "reply": "Reply: 0 or 1"
     },
     ":Tr#": {
-        "description": "Refraction rate tracking",
+        "description": "Enable refraction compensation",
         "reply": "Reply: 0 or 1"
     },
     ":Tn#": {
-        "description": "No refraction rate tracking",
+        "description": "Disable compensation",
+        "reply": "Reply: 0 or 1"
+    },
+    ":T1#": {
+        "description": "Single-axis tracking mode",
+        "reply": "Reply: 0 or 1"
+    },
+    ":T2#": {
+        "description": "Dual-axis tracking mode",
+        "reply": "Reply: 0 or 1"
+    },
+    ":$BDn#": {
+        "description": "Set Dec/Alt backlash in arcsec",
+        "reply": "Reply: 0 or 1"
+    },
+    ":$BRn#": {
+        "description": "Set RA/Azm backlash in arcsec",
+        "reply": "Reply: 0 or 1"
+    },
+    ":%BD#": {
+        "description": "Get Dec/Alt backlash in arcsec",
+        "reply": "Reply: n#"
+    },
+    ":%BR#": {
+        "description": "Get RA/Azm backlash in arcsec",
+        "reply": "Reply: n#"
+    },
+    ":AW#": {
+        "description": "Write alignment model to NV",
+        "reply": "Reply: 1"
+    },
+    ":A?#": {
+        "description": "Alignment status: max stars, current star, last required star",
+        "reply": "Reply: mno#"
+    },
+    ":A1# .. :A9#": {
+        "description": "Start manual alignment with that many stars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":A+#": {
+        "description": "Accept current align point",
         "reply": "Reply: 0 or 1"
     },
     ":CS#": {
-        "description": "Sync. with current target RA/Dec",
+        "description": "Sync to current target coordinates",
         "reply": "Reply: [none]"
     },
     ":CM#": {
-        "description": "Sync. with current target RA/Dec",
-        "reply": "Reply: N/A#"
+        "description": "Sync to current catalog/database object",
+        "reply": "Reply: N/A# or E1#..E9#"
     },
-    ":Lonn#": {
-        "description": "Select catalog no.",
+    ":D#": {
+        "description": "LX200 distance-bar style motion indicator",
+        "reply": "Reply: 0x7f# while moving, otherwise raw #"
+    },
+    ":Gr#": {
+        "description": "Get target RA",
+        "reply": "Reply: HH:MM.T# or HH:MM:SS#"
+    },
+    ":GrH#": {
+        "description": "Get target RA, highest precision",
+        "reply": "Reply: HH:MM:SS.SSSS#"
+    },
+    ":Gd#": {
+        "description": "Get target Dec",
+        "reply": "Reply: sDD*MM# or sDD*MM:SS#"
+    },
+    ":GdH#": {
+        "description": "Get target Dec, highest precision",
+        "reply": "Reply: sDD*MM:SS.SSS#"
+    },
+    ":Gal#": {
+        "description": "Get target altitude",
+        "reply": "Reply: sDD*MM# or sDD*MM'SS#"
+    },
+    ":GaH#": {
+        "description": "Get target altitude, highest precision",
+        "reply": "Reply: sDD*MM'SS.SSS#"
+    },
+    ":Gz#": {
+        "description": "Get target azimuth",
+        "reply": "Reply: DDD*MM# or DDD*MM'SS#"
+    },
+    ":GzH#": {
+        "description": "Get target azimuth, highest precision",
+        "reply": "Reply: DDD*MM'SS.SSS#"
+    },
+    ":MA#": {
+        "description": "Goto target Alt/Az",
+        "reply": "Reply: 0..9"
+    },
+    ":MD#": {
+        "description": "Destination pier side for current target",
+        "reply": "Reply: 0, 1, or 2"
+    },
+    ":MN#": {
+        "description": "Goto current position on opposite pier side",
+        "reply": "Reply: 0..9"
+    },
+    ":MNe#": {
+        "description": "Force same-position goto to east pier side",
+        "reply": "Reply: 0..9"
+    },
+    ":MNw#": {
+        "description": "Force same-position goto to west pier side",
+        "reply": "Reply: 0..9"
+    },
+    ":MP#": {
+        "description": "Polar-align goto",
+        "reply": "Reply: 0..9"
+    },
+    ":MS#": {
+        "description": "Goto current target",
+        "reply": "Reply: 0..9"
+    },
+    ":SrHH:MM.T#": {
+        "description": "Set target RA",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SrHH:MM:SS#": {
+        "description": "Set target RA",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SrHH:MM:SS.SSSS#": {
+        "description": "Set target RA",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SdsDD*MM#": {
+        "description": "Set target Dec",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SdsDD*MM:SS#": {
+        "description": "Set target Dec",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SdsDD*MM:SS.SSS#": {
+        "description": "Set target Dec",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SasDD*MM#": {
+        "description": "Set target altitude",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SasDD*MM'SS#": {
+        "description": "Set target altitude",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SasDD*MM'SS.SSS#": {
+        "description": "Set target altitude",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SzDDD*MM#": {
+        "description": "Set target azimuth",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SzDDD*MM'SS#": {
+        "description": "Set target azimuth",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SzDDD*MM'SS.SSS#": {
+        "description": "Set target azimuth",
+        "reply": "Reply: 0 or 1"
+    },
+    ":GX00#": {
+        "description": "ax1Cor in arcsec",
+        "reply": "Reply: n#"
+    },
+    ":GX01#": {
+        "description": "ax2Cor in arcsec",
+        "reply": "Reply: n#"
+    },
+    ":GX02#": {
+        "description": "altCor in arcsec",
+        "reply": "Reply: n#"
+    },
+    ":GX03#": {
+        "description": "azmCor in arcsec",
+        "reply": "Reply: n#"
+    },
+    ":GX04#": {
+        "description": "doCor in arcsec",
+        "reply": "Reply: n#"
+    },
+    ":GX05#": {
+        "description": "pdCor in arcsec",
+        "reply": "Reply: n#"
+    },
+    ":GX06#": {
+        "description": "ffCor for FORK/ALTAZM, else 0",
+        "reply": "Reply: n#"
+    },
+    ":GX07#": {
+        "description": "dfCor for GEM-style mounts, else 0",
+        "reply": "Reply: n#"
+    },
+    ":GX08#": {
+        "description": "tfCor in arcsec",
+        "reply": "Reply: n#"
+    },
+    ":GX0a#": {
+        "description": "hcp in degrees",
+        "reply": "Reply: n#"
+    },
+    ":GX0b#": {
+        "description": "hca in arcsec",
+        "reply": "Reply: n#"
+    },
+    ":GX0c#": {
+        "description": "dcp in degrees",
+        "reply": "Reply: n#"
+    },
+    ":GX0d#": {
+        "description": "dca in arcsec",
+        "reply": "Reply: n#"
+    },
+    ":GX09#": {
+        "description": "Number of uploaded stars, then resets internal star index",
+        "reply": "Reply: n#"
+    },
+    ":GX0A#": {
+        "description": "Uploaded star actual HA",
+        "reply": "Reply: HH:MM:SS#"
+    },
+    ":GX0B#": {
+        "description": "Uploaded star actual Dec",
+        "reply": "Reply: sDD*MM:SS#"
+    },
+    ":GX0C#": {
+        "description": "Uploaded star mount HA",
+        "reply": "Reply: HH:MM:SS#"
+    },
+    ":GX0D#": {
+        "description": "Uploaded star mount Dec",
+        "reply": "Reply: sDD*MM:SS#"
+    },
+    ":GX0E#": {
+        "description": "Uploaded star pier side, then advances star index",
+        "reply": "Reply: n#"
+    },
+    ":SX00,n# .. :SX0d,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX09,0#": {
+        "description": "Reset alignment upload state and clear the current model coefficients",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX09,1#": {
+        "description": "Build model from uploaded stars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX09,2#": {
+        "description": "Force model active",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX0A,HH:MM:SS#": {
+        "description": "Upload actual HA for current star",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX0B,sDD*MM:SS#": {
+        "description": "Upload actual Dec for current star",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX0C,HH:MM:SS#": {
+        "description": "Upload mount HA for current star",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX0D,sDD*MM:SS#": {
+        "description": "Upload mount Dec for current star",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX0E,n#": {
+        "description": "Upload pier side and advance to next star",
+        "reply": "Reply: 0 or 1"
+    },
+    ":GX92#": {
+        "description": "Current slew period in us/step",
+        "reply": "Reply: n.nnn#"
+    },
+    ":GX93#": {
+        "description": "Base/default slew period in us/step",
+        "reply": "Reply: n.nnn#"
+    },
+    ":GX94#": {
+        "description": "Current pier side: 0 none, 1 east, 2 west",
+        "reply": "Reply: n plus optional  N"
+    },
+    ":GX95#": {
+        "description": "Auto meridian flip enabled",
+        "reply": "Reply: 0 or 1"
+    },
+    ":GX96#": {
+        "description": "Preferred pier side",
+        "reply": "Reply: E, W, B, or A"
+    },
+    ":GX97#": {
+        "description": "Current step rate in deg/s",
+        "reply": "Reply: n.n#"
+    },
+    ":GX99#": {
+        "description": "Fastest allowed slew period in us/step",
+        "reply": "Reply: n.nnn#"
+    },
+    ":SX92,n.nnn#": {
+        "description": "Set current slew period in us/step",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX93,[1-5]#": {
+        "description": "Slew preset: 5=50%, 4=66.7%, 3=100%, 2=150%, 1=200%",
+        "reply": "Reply: [none]"
+    },
+    ":SX94,0#": {
+        "description": "Meridian flip home mode: 0 direct slew, 1 visit home, 2 pause at home",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX94,1#": {
+        "description": "Meridian flip home mode: 0 direct slew, 1 visit home, 2 pause at home",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX94,2#": {
+        "description": "Meridian flip home mode: 0 direct slew, 1 visit home, 2 pause at home",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX95,0#": {
+        "description": "Disable/enable automatic meridian flip",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX95,1#": {
+        "description": "Disable/enable automatic meridian flip",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX96,E#": {
+        "description": "Preferred pier side east",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX96,W#": {
+        "description": "Preferred pier side west",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX96,B#": {
+        "description": "Preferred pier side best",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX96,A#": {
+        "description": "Preferred pier side automatic",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX98,0#": {
+        "description": "Legacy pause toggle: 1 selects pause; 0 changes pause to visit and otherwise leaves the mode unchanged",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX98,1#": {
+        "description": "Legacy pause toggle: 1 selects pause; 0 changes pause to visit and otherwise leaves the mode unchanged",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX99,1#": {
+        "description": "Continue after pause at home",
+        "reply": "Reply: 0 or 1"
+    },
+    ":GX90#": {
+        "description": "Pulse guide rate",
+        "reply": "Reply: n.nn#"
+    },
+    ":Mgdn#": {
+        "description": "Pulse guide for n ms in direction d where d is w, e, n, or s",
+        "reply": "Reply: [none]"
+    },
+    ":MGdn#": {
+        "description": "Same as :Mgdn#, numeric form",
+        "reply": "Reply: 0 or 1"
+    },
+    ":Mw#": {
+        "description": "Move west at current guide rate",
+        "reply": "Reply: [none]"
+    },
+    ":Me#": {
+        "description": "Move east at current guide rate",
+        "reply": "Reply: [none]"
+    },
+    ":Mn#": {
+        "description": "Move north at current guide rate",
+        "reply": "Reply: [none]"
+    },
+    ":Ms#": {
+        "description": "Move south at current guide rate",
+        "reply": "Reply: [none]"
+    },
+    ":Mp#": {
+        "description": "Spiral-search motion",
+        "reply": "Reply: [none]"
+    },
+    ":Q#": {
+        "description": "Stop all slews, abort goto",
+        "reply": "Reply: [none]"
+    },
+    ":Qe#": {
+        "description": "Stop east/west motion",
+        "reply": "Reply: [none]"
+    },
+    ":Qw#": {
+        "description": "Stop east/west motion",
+        "reply": "Reply: [none]"
+    },
+    ":Qn#": {
+        "description": "Stop north/south motion",
+        "reply": "Reply: [none]"
+    },
+    ":Qs#": {
+        "description": "Stop north/south motion",
+        "reply": "Reply: [none]"
+    },
+    ":RAn.n#": {
+        "description": "Set axis1 custom guide rate in deg/s",
+        "reply": "Reply: [none]"
+    },
+    ":REn.n#": {
+        "description": "Set axis2 custom guide rate in deg/s",
+        "reply": "Reply: [none]"
+    },
+    ":RG#": {
+        "description": "Guide rate preset 1x",
+        "reply": "Reply: [none]"
+    },
+    ":RC#": {
+        "description": "Centering rate preset 8x",
+        "reply": "Reply: [none]"
+    },
+    ":RM#": {
+        "description": "Find rate preset 20x",
+        "reply": "Reply: [none]"
+    },
+    ":RF#": {
+        "description": "Fast rate preset 48x",
+        "reply": "Reply: [none]"
+    },
+    ":RS#": {
+        "description": "Slew rate preset, half current goto rate",
+        "reply": "Reply: [none]"
+    },
+    ":R0# .. :R9#": {
+        "description": "Numeric guide-rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":hP#": {
+        "description": "Park mount (or all focusers / rotator in standalone/remote builds)",
+        "reply": "Reply: 0 or 1"
+    },
+    ":hQ#": {
+        "description": "Set current position as park",
+        "reply": "Reply: 0 or 1"
+    },
+    ":hR#": {
+        "description": "Unpark mount (or all focusers / rotator in standalone/remote builds)",
+        "reply": "Reply: 0 or 1"
+    },
+    ":h?#": {
+        "description": "Home status. Source comment mentions auto-home, but current code returns 3 fields only.",
+        "reply": "Reply: hasSense,axis1Offset,axis2Offset#"
+    },
+    ":hA0#": {
+        "description": "Disable/enable automatic home at boot",
+        "reply": "Reply: [none]"
+    },
+    ":hA1#": {
+        "description": "Disable/enable automatic home at boot",
+        "reply": "Reply: [none]"
+    },
+    ":hC#": {
+        "description": "Move to home",
+        "reply": "Reply: [none]"
+    },
+    ":hC1,R#": {
+        "description": "Toggle axis1 home-sense reversal",
+        "reply": "Reply: [none]"
+    },
+    ":hC1,n#": {
+        "description": "Set axis1 home offset in arcsec",
+        "reply": "Reply: [none]"
+    },
+    ":hC2,R#": {
+        "description": "Toggle axis2 home-sense reversal",
+        "reply": "Reply: [none]"
+    },
+    ":hC2,n#": {
+        "description": "Set axis2 home offset in arcsec",
+        "reply": "Reply: [none]"
+    },
+    ":hF#": {
+        "description": "Reset mount at home/cold-start position",
+        "reply": "Reply: [none]"
+    },
+    ":Gh#": {
+        "description": "Horizon limit",
+        "reply": "Reply: sDD*#"
+    },
+    ":Go#": {
+        "description": "Overhead limit",
+        "reply": "Reply: DD*#"
+    },
+    ":GXE9#": {
+        "description": "East meridian limit in minutes",
+        "reply": "Reply: n#"
+    },
+    ":GXEA#": {
+        "description": "West meridian limit in minutes",
+        "reply": "Reply: n#"
+    },
+    ":GXEe#": {
+        "description": "Axis1 minimum limit in degrees",
+        "reply": "Reply: n#"
+    },
+    ":GXEw#": {
+        "description": "Axis1 maximum limit in degrees",
+        "reply": "Reply: n#"
+    },
+    ":GXEB#": {
+        "description": "Axis1 maximum limit in hours",
+        "reply": "Reply: n#"
+    },
+    ":GXEC#": {
+        "description": "Axis2 minimum limit in degrees",
+        "reply": "Reply: n#"
+    },
+    ":GXED#": {
+        "description": "Axis2 maximum limit in degrees",
+        "reply": "Reply: n#"
+    },
+    ":GXEH#": {
+        "description": "Maximum absolute declination for sync/align in degrees; 90 means unlimited",
+        "reply": "Reply: n.nnnnnn#"
+    },
+    ":GXEI#": {
+        "description": "Axis1 sync limit in degrees; 0 means OFF",
+        "reply": "Reply: n.nnnnnn#"
+    },
+    ":GXEJ#": {
+        "description": "Axis2 sync limit in degrees; 0 means OFF",
+        "reply": "Reply: n.nnnnnn#"
+    },
+    ":SXEH,n#": {
+        "description": "Set maximum absolute declination for sync/align: 60–90 degrees; 90 means unlimited",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXEI,n#": {
+        "description": "Set axis1 sync limit: 0–30 degrees; 0 means OFF",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXEJ,n#": {
+        "description": "Set axis2 sync limit: 0–30 degrees; 0 means OFF",
+        "reply": "Reply: 0 or 1"
+    },
+    ":ShsDD#": {
+        "description": "Set lower horizon altitude limit",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SoDD#": {
+        "description": "Set overhead altitude limit",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXE9,n#": {
+        "description": "Set east meridian limit in minutes",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXEA,n#": {
+        "description": "Set west meridian limit in minutes",
+        "reply": "Reply: 0 or 1"
+    },
+    ":Gm#": {
+        "description": "Meridian pier side",
+        "reply": "Reply: E#, W#, or N#"
+    },
+    ":GU#": {
+        "description": "Human-readable packed status",
+        "reply": "Reply: status string"
+    },
+    ":Gu#": {
+        "description": "Bit-packed status",
+        "reply": "Reply: packed bytes"
+    },
+    ":GW#": {
+        "description": "Mount (G GEM, P fork, A altazimuth or Alt-Alt), tracking (T/N), then parked P, home H, or aligned 1/unaligned 0",
+        "reply": "Reply: Three status characters plus #"
+    },
+    ":Gw#": {
+        "description": "Working mode: P for GEM/fork, A for altazimuth/Alt-Alt; also used for raw <0x06> queries",
+        "reply": "Reply: One character, no #"
+    },
+    ":SX97,0#": {
+        "description": "Disable buzzer",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX97,1#": {
+        "description": "Enable buzzer",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX97,2#": {
+        "description": "Beep",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX97,3#": {
+        "description": "Alert tone",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX97,4#": {
+        "description": "Click",
         "reply": "Reply: 0 or 1"
     },
     ":LB#": {
-        "description": "Move Back in catalog",
+        "description": "Previous object matching current constraints",
         "reply": "Reply: [none]"
     },
-    ":LN#": {
-        "description": "Move to Next in catalog",
-        "reply": "Reply: [none]"
-    },
-    ":LCnnnn#": {
-        "description": "Move to catalog item no.",
+    ":LCn#": {
+        "description": "Select record number n",
         "reply": "Reply: [none]"
     },
     ":LI#": {
-        "description": "Get catalog item id.",
+        "description": "Current object name and type",
         "reply": "Reply: name,type#"
     },
-    ":LR#": {
-        "description": "(also moves forward)",
-        "reply": "Reply: name,type,RA,Dec#"
+    ":LIG#": {
+        "description": "Load current object into goto target",
+        "reply": "Reply: [none]"
     },
-    ":LWssss,ttt#": {
-        "description": "Write catalog item info. ssss=name, ttt=type code: UNK,OC,GC,PN,DN,SG,EG,IG,KNT,SNR,GAL,CN,STR,PLA,CMT,AST",
+    ":LR#": {
+        "description": "Current object info, then advance to next record",
+        "reply": "Reply: name,type,ra,dec#"
+    },
+    ":LWname,type#": {
+        "description": "Write current target RA/Dec to next free record",
         "reply": "Reply: 0 or 1"
+    },
+    ":LN#": {
+        "description": "Next object matching current constraints",
+        "reply": "Reply: [none]"
+    },
+    ":L$#": {
+        "description": "Move to catalog name record",
+        "reply": "Reply: 1"
     },
     ":LD#": {
         "description": "Clear current record",
         "reply": "Reply: [none]"
     },
     ":LL#": {
-        "description": "Clear current cataLog",
+        "description": "Clear current catalog",
         "reply": "Reply: [none]"
     },
     ":L!#": {
         "description": "Clear all catalogs",
         "reply": "Reply: [none]"
     },
-    ":$BRnnn#": {
-        "description": "Set RA (Azm) backlash amount (in ArcSec)",
+    ":L?#": {
+        "description": "Free records across all catalogs; OnStepX 10.31+ caches the count until a library record changes",
+        "reply": "Reply: n#"
+    },
+    ":Lon#": {
+        "description": "Select catalog 0..14",
         "reply": "Reply: 0 or 1"
     },
-    ":$BDnnn#": {
-        "description": "Set Dec (Alt) backlash amount (in ArcSec)",
+    ":GX91#": {
+        "description": "PEC analog value",
+        "reply": "Reply: n#"
+    },
+    ":GXE6#": {
+        "description": "Steps per sidereal second",
+        "reply": "Reply: n.nnnnnn#"
+    },
+    ":GXE7#": {
+        "description": "Worm rotation steps from NV",
+        "reply": "Reply: n#"
+    },
+    ":GXE8#": {
+        "description": "PEC buffer size in seconds",
+        "reply": "Reply: n#"
+    },
+    ":SXE7,n#": {
+        "description": "Set worm rotation steps",
         "reply": "Reply: 0 or 1"
+    },
+    ":VH#": {
+        "description": "PEC index sense position in sidereal seconds",
+        "reply": "Reply: nnnnn#"
+    },
+    ":VR#": {
+        "description": "Current PEC segment correction plus segment index",
+        "reply": "Reply: snnn,nnn#"
+    },
+    ":VRn#": {
+        "description": "PEC correction for segment n",
+        "reply": "Reply: snnn#"
+    },
+    ":Vrn#": {
+        "description": "Ten-byte hex frame of PEC data starting at segment n",
+        "reply": "Reply: x0x1...x9#"
+    },
+    ":VS#": {
+        "description": "Steps per sidereal second of worm rotation",
+        "reply": "Reply: n.nnnnnn#"
+    },
+    ":VW#": {
+        "description": "Worm rotation steps",
+        "reply": "Reply: nnnnnn#"
+    },
+    ":WR+#": {
+        "description": "Rotate PEC table forward one second",
+        "reply": "Reply: 0 or 1"
+    },
+    ":WR-#": {
+        "description": "Rotate PEC table backward one second",
+        "reply": "Reply: 0 or 1"
+    },
+    ":WRn,sn#": {
+        "description": "Write PEC correction for segment n",
+        "reply": "Reply: [none]"
     },
     ":$QZ+#": {
-        "description": "Turn PEC on",
+        "description": "Enable PEC playback",
         "reply": "Reply: [none]"
     },
     ":$QZ-#": {
-        "description": "Turn PEC off",
-        "reply": "Reply: [none]"
-    },
-    ":$QZZ#": {
-        "description": "Clear PEC data",
+        "description": "Disable PEC",
         "reply": "Reply: [none]"
     },
     ":$QZ/#": {
-        "description": "Start recording PEC",
+        "description": "Arm PEC recording",
+        "reply": "Reply: [none]"
+    },
+    ":$QZZ#": {
+        "description": "Clear PEC buffer",
         "reply": "Reply: [none]"
     },
     ":$QZ!#": {
-        "description": "Save PEC data/settings to EEPROM",
+        "description": "Save PEC data to NV",
         "reply": "Reply: [none]"
     },
     ":$QZ?#": {
-        "description": "R-Record PEC, r-Getting ready to record PEC",
-        "reply": "Reply: s#"
-    },
-    ":VRnnnn#": {
-        "description": "Readout PEC data",
-        "reply": "Reply: sddd#"
-    },
-    ":VR#": {
-        "description": "also returns index",
-        "reply": "Reply: sddd,ddd#"
-    },
-    ":WRnnnn,sddd#": {
-        "description": "Write PEC data",
-        "reply": "Reply: 0 or 1"
-    },
-    ":AW#": {
-        "description": "Align, write model to EEPROM",
-        "reply": "Reply: 0 or 1"
-    },
-    ":A1#": {
-        "description": "Align, one-star*4",
-        "reply": "Reply: 0 or 1"
-    },
-    ":A2#": {
-        "description": "Align, two or more star*4",
-        "reply": "(:A3#, etc.)\tReply: 0 or 1"
-    },
-    ":A+#": {
-        "description": "Align, accept*4",
-        "reply": "Reply: 0 or 1"
-    },
-    ":hQ#": {
-        "description": "Set park position",
-        "reply": "Reply: 0 or 1"
-    },
-    ":hP#": {
-        "description": "Move to park position",
-        "reply": "Reply: 0 or 1"
-    },
-    ":hR#": {
-        "description": "Restore parked telescope to operation",
-        "reply": "Reply: 0 or 1"
-    },
-    ":hF#": {
-        "description": "Set home (CWD)",
-        "reply": "Reply: [none]"
-    },
-    ":hC#": {
-        "description": "Move to home (CWD)",
-        "reply": "Reply: [none]"
+        "description": "PEC status",
+        "reply": "Reply: I#, p#, P#, r#, R#, optionally with .#"
     },
     ":FA#": {
-        "description": "Focuser1 Active?",
-        "reply": "Reply: 0 or 1"
+        "description": "Get active focuser number",
+        "reply": "Reply: n"
     },
-    ":fA#": {
-        "description": "Focuser2 Active?",
-        "reply": "Reply: 0 or 1"
-    },
-    ":FA[n]#": {
-        "description": "Select primary focuser n = 1 or 2",
+    ":FA1# .. :FA6#": {
+        "description": "Select active focuser",
         "reply": "Reply: 0 or 1"
     },
     ":Fa#": {
-        "description": "Get primary focuser",
-        "reply": "Reply: 0 or 1"
+        "description": "Primary focuser present/selected",
+        "reply": "Reply: 1"
     },
     ":FT#": {
-        "description": "Get status M# = moving, S# = stopped",
-        "reply": "Reply: M# or S#"
+        "description": "Focuser status plus goto-rate digit",
+        "reply": "Reply: M1#, S3#, etc."
+    },
+    ":Fp#": {
+        "description": "Mode. Current implementation returns 1 for DC/pseudo-absolute, 0 otherwise.",
+        "reply": "Reply: 0 or 1"
     },
     ":FI#": {
-        "description": "Get full in position (in microns or steps)",
+        "description": "Full-in/min position",
+        "reply": "Reply: n#"
+    },
+    ":Fi#": {
+        "description": "Full-in/min position",
         "reply": "Reply: n#"
     },
     ":FM#": {
-        "description": "Get max position (in microns or steps)",
+        "description": "Maximum position",
+        "reply": "Reply: n#"
+    },
+    ":Fm#": {
+        "description": "Maximum position",
         "reply": "Reply: n#"
     },
     ":Fe#": {
-        "description": "Get focuser temperature differential",
-        "reply": "Reply: n#"
-    },
-    ":Ft#": {
-        "description": "Get focuser temperature",
-        "reply": "Reply: n#"
-    },
-    ":Fu#": {
-        "description": "Get focuser microns per step",
+        "description": "Temperature delta from TCF baseline",
         "reply": "Reply: n.n#"
     },
+    ":Ft#": {
+        "description": "Focuser temperature in C",
+        "reply": "Reply: n.n#"
+    },
+    ":Fu#": {
+        "description": "Microns per step",
+        "reply": "Reply: n.nnnnn#"
+    },
     ":FB#": {
-        "description": "Get focuser backlash amount (in microns or steps)",
+        "description": "Backlash",
         "reply": "Reply: n#"
     },
-    ":FB[n]#": {
-        "description": "Set focuser backlash amount (in microns or steps)",
+    ":Fb#": {
+        "description": "Backlash",
+        "reply": "Reply: n#"
+    },
+    ":FBn#": {
+        "description": "Set backlash",
+        "reply": "Reply: 0 or 1"
+    },
+    ":Fbn#": {
+        "description": "Set backlash",
         "reply": "Reply: 0 or 1"
     },
     ":FC#": {
-        "description": "Get focuser temperature compensation coefficient",
-        "reply": "Reply: n.n#"
+        "description": "TCF coefficient in microns per C",
+        "reply": "Reply: n.nnnnn#"
     },
-    ":FC[sn.n]#": {
-        "description": "Set focuser temperature compensation coefficient",
+    ":FCsn.n#": {
+        "description": "Set TCF coefficient",
         "reply": "Reply: 0 or 1"
     },
     ":Fc#": {
-        "description": "Get focuser temperature compensation coefficient enable status",
+        "description": "TCF enabled status",
         "reply": "Reply: 0 or 1"
     },
-    ":Fc[n]#": {
-        "description": "Enable/disable focuser temperature compensation [n] = 0 or 1",
+    ":Fc0#": {
+        "description": "Disable/enable TCF",
+        "reply": "Reply: 0 or 1"
+    },
+    ":Fc1#": {
+        "description": "Disable/enable TCF",
         "reply": "Reply: 0 or 1"
     },
     ":FD#": {
-        "description": "Get focuser temperature compensation deadband amount",
+        "description": "TCF deadband",
         "reply": "Reply: n#"
     },
-    ":FD[n]#": {
-        "description": "Set focuser temperature compensation deadband amount",
+    ":Fd#": {
+        "description": "TCF deadband",
+        "reply": "Reply: n#"
+    },
+    ":FDn#": {
+        "description": "Set TCF deadband",
+        "reply": "Reply: 0 or 1"
+    },
+    ":Fdn#": {
+        "description": "Set TCF deadband",
         "reply": "Reply: 0 or 1"
     },
     ":FP#": {
-        "description": "Get focuser DC Motor Power Level (in %)",
+        "description": "DC motor power percent",
         "reply": "Reply: n#"
     },
-    ":FP[n]#": {
-        "description": "Get % where n is number",
+    ":FPn#": {
+        "description": "Set DC motor power percent",
         "reply": "Reply: 0 or 1"
     },
     ":FQ#": {
-        "description": "Stops the focuser",
+        "description": "Stop focuser",
         "reply": "Reply: [none]"
     },
-    ":FF#": {
-        "description": "Set focuser for fast motion (1mm/s)",
+    ":F1# .. :F9#": {
+        "description": "Set move/goto rate preset",
         "reply": "Reply: [none]"
     },
-    ":FS#": {
-        "description": "Set focuser for slow motion (0.01mm/s)",
-        "reply": "Reply: [none]"
-    },
-    ":F[n]#": {
-        "description": "Set focuser move rate",
-        "reply": "Reply: [none]"
+    ":FW#": {
+        "description": "Working goto rate in um/s",
+        "reply": "Reply: n#"
     },
     ":F+#": {
-        "description": "Move focuser in (toward objective)",
+        "description": "Move inward",
         "reply": "Reply: [none]"
     },
     ":F-#": {
-        "description": "Move focuser out (away from objective)",
+        "description": "Move outward",
         "reply": "Reply: [none]"
     },
     ":FG#": {
-        "description": "Get focuser current position (in microns or steps)",
-        "reply": "Reply: n#"
+        "description": "Current position",
+        "reply": "Reply: sn#"
     },
-    ":FR[sn]#": {
-        "description": "Set focuser target position relative (in microns or steps)",
+    ":Fg#": {
+        "description": "Current position",
+        "reply": "Reply: sn#"
+    },
+    ":FRsn#": {
+        "description": "Relative goto",
         "reply": "Reply: [none]"
     },
-    ":FS[n]#": {
-        "description": "Set focuser target position (in microns or steps)",
+    ":Frsn#": {
+        "description": "Relative goto",
+        "reply": "Reply: [none]"
+    },
+    ":FSn#": {
+        "description": "Absolute goto",
+        "reply": "Reply: 0 or 1"
+    },
+    ":Fsn#": {
+        "description": "Absolute goto",
         "reply": "Reply: 0 or 1"
     },
     ":FZ#": {
-        "description": "Set focuser position as zero",
+        "description": "Zero current position",
         "reply": "Reply: [none]"
     },
     ":FH#": {
-        "description": "Set focuser position as half-travel",
+        "description": "Set current position as home",
         "reply": "Reply: [none]"
     },
     ":Fh#": {
-        "description": "Set focuser target position at half-travel",
+        "description": "Move to home",
         "reply": "Reply: [none]"
     },
-    ":B+#": {
-        "description": "Increase reticule Brightness",
-        "reply": "Reply: [none]"
+    ":GXU4# .. :GXU9#": {
+        "description": "Driver status for focuser axes that expose Axis.command.cpp",
+        "reply": "Reply: flags"
     },
-    ":B-#": {
-        "description": "Decrease reticule Brightness",
-        "reply": "Reply: [none]"
-    },
-    ":ERESET#": {
-        "description": "Reset EPROM",
-        "reply": "Reply: [none] or 0 (failure)"
-    },
-    ":ENVRESET#": {
-        "description": "Reset NV (EEPROM)",
-        "reply": "Reply: \"NV memory will be cleared...\""
-    },
-    ":SBn#": {
-        "description": "Set baud rate: 1=56.7K, 2=38.4K, 3=28.8K, 4=19.2K, 5=14.4K, 6=9600, 7=4800, 8=2400, 9=12007=4800, 8=2400, 9=1200",
+    ":rA#": {
+        "description": "Rotator active",
         "reply": "Reply: 0 or 1"
     },
-    ":U#": {
-        "description": "Precision toggle",
+    ":rT#": {
+        "description": "Status string plus rate digit",
+        "reply": "Reply: M1#, SD3#, etc."
+    },
+    ":rI#": {
+        "description": "Minimum angle in degrees",
+        "reply": "Reply: n#"
+    },
+    ":rM#": {
+        "description": "Maximum angle in degrees",
+        "reply": "Reply: n#"
+    },
+    ":rD#": {
+        "description": "Degrees per step",
+        "reply": "Reply: n.n#"
+    },
+    ":rb#": {
+        "description": "Backlash in steps",
+        "reply": "Reply: n#"
+    },
+    ":rbn#": {
+        "description": "Set backlash",
+        "reply": "Reply: 0 or 1"
+    },
+    ":rQ#": {
+        "description": "Stop motion",
         "reply": "Reply: [none]"
     },
-    ":GVD#": {
-        "description": "Get firmware date",
-        "reply": "Reply: MM DD YY#"
+    ":r1# .. :r9#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
     },
-    ":GVT#": {
-        "description": "Get firmware time",
-        "reply": "Reply: HH:MM:SS#"
+    ":rW#": {
+        "description": "Working slew rate in deg/s",
+        "reply": "Reply: n.n#"
     },
-    ":GVN#": {
-        "description": "Get firmware number",
-        "reply": "Reply: 3.16o#"
+    ":rc#": {
+        "description": "Continuous-move no-op, accepted for compatibility",
+        "reply": "Reply: [none]"
     },
-    ":GVP#": {
-        "description": "Get firmware name",
-        "reply": "Reply: On-Step#"
+    ":r>#": {
+        "description": "Move clockwise",
+        "reply": "Reply: [none]"
     },
-    ":GU#": {
-        "description": "G-Guiding in progress, S-GPS PPS Synced",
-        "reply": "Reply: sss#"
+    ":r<#": {
+        "description": "Move counter-clockwise",
+        "reply": "Reply: [none]"
+    },
+    ":rG#": {
+        "description": "Current angle",
+        "reply": "Reply: sDDD*MM#"
+    },
+    ":rrsDDD*MM#": {
+        "description": "Relative goto",
+        "reply": "Reply: [none]"
+    },
+    ":rSsDDD*MM#": {
+        "description": "Absolute goto",
+        "reply": "Reply: 0 or 1"
+    },
+    ":rZ#": {
+        "description": "Zero position",
+        "reply": "Reply: [none]"
+    },
+    ":rF#": {
+        "description": "Set current position to half travel",
+        "reply": "Reply: [none]"
+    },
+    ":rC#": {
+        "description": "Move to half-travel / home target",
+        "reply": "Reply: [none]"
+    },
+    ":r+#": {
+        "description": "Enable derotation",
+        "reply": "Reply: [none]"
+    },
+    ":r-#": {
+        "description": "Disable derotation",
+        "reply": "Reply: [none]"
+    },
+    ":rP#": {
+        "description": "Move to parallactic angle",
+        "reply": "Reply: [none]"
+    },
+    ":rR#": {
+        "description": "Toggle derotator reverse direction",
+        "reply": "Reply: [none]"
+    },
+    ":GX98#": {
+        "description": "Rotator capability: derotate, rotate-only, or none",
+        "reply": "Reply: D#, R#, or N#"
+    },
+    ":GXU3#": {
+        "description": "Driver status for rotator axis in standalone/remote builds",
+        "reply": "Reply: flags"
+    },
+    ":GXY0#": {
+        "description": "Eight-character bitmap of active feature slots, 1 = present",
+        "reply": "Reply: xxxxxxxx#"
+    },
+    ":GXYn#": {
+        "description": "Slot name plus purpose code",
+        "reply": "Reply: name,purpose#"
+    },
+    ":GXXn#": {
+        "description": "Get current state for slot n",
+        "reply": "Reply: purpose-specific payload"
+    },
+    ":SXXn,Vv#": {
+        "description": "Generic value set",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXXn,Zf#": {
+        "description": "Dew-heater zero temperature",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXXn,Sf#": {
+        "description": "Dew-heater span temperature",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXXn,Ef#": {
+        "description": "Intervalometer exposure seconds",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXXn,Df#": {
+        "description": "Intervalometer delay seconds",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXXn,Cf#": {
+        "description": "Intervalometer count",
+        "reply": "Reply: 0 or 1"
+    },
+    ":GXAa,p#": {
+        "description": "Get axis parameter p for axis a (1..9)",
+        "reply": "Reply: value,min,max,type,name#"
+    },
+    ":GXAa,M#": {
+        "description": "Motor/driver name for axis a",
+        "reply": "Reply: name#"
+    },
+    ":GXAa,0#": {
+        "description": "Parameter count for axis a",
+        "reply": "Reply: n#"
+    },
+    ":GXSa#": {
+        "description": "Servo-only delta and velocity for axis a",
+        "reply": "Reply: delta,velocity#"
+    },
+    ":GXUa#": {
+        "description": "Stepper driver status for axis a",
+        "reply": "Reply: flags#"
+    },
+    ":SXAC,0#": {
+        "description": "Use runtime NV axis settings",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXAC,1#": {
+        "description": "Use compile-time Config.h axis settings",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXAa,R#": {
+        "description": "Revert axis a settings to defaults on next boot",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SXAa,p,value#": {
+        "description": "Set axis parameter p for axis a",
+        "reply": "Reply: 0 or 1"
     }
 }
