@@ -13,17 +13,8 @@ const TIMEOUT = 1500;
 
 export default class SerialPort extends DeviceConnection {
 
-    #readTimeLimit = TIMEOUT;
-
     constructor() {
-        super();
-    }
-
-    setReadTimeLimit(limit) {
-        if (isNaN(limit) || limit <= 0) {
-            return;
-        }
-        this.#readTimeLimit = Number(limit);
+        super(TIMEOUT);
     }
 
     connect(options = {}) {
@@ -64,10 +55,7 @@ export default class SerialPort extends DeviceConnection {
                 return reject('Not connected!');
             }
 
-            const parsedMaxLen = (maxReadLength !== undefined && maxReadLength !== null && maxReadLength !== '')
-                ? Number(maxReadLength)
-                : NaN;
-            const validMaxLen = Number.isInteger(parsedMaxLen) && parsedMaxLen > 0 ? parsedMaxLen : 0;
+            const validMaxLen = this.parseMaxReadLength(maxReadLength);
 
             const writtenByteCount = this.device.write(command);
             if (writtenByteCount <= 0) {
@@ -80,29 +68,10 @@ export default class SerialPort extends DeviceConnection {
                 return resolve('no reply');
             }
 
-            let settled = false;
-            const timerId = setTimeout(() => {
-                if (settled) return;
-                settled = true;
-                return reject('ERROR: Timeout exceeded');
-            }, this.#readTimeLimit);
-
-            const finishResolve = data => {
-                if (settled) return;
-                settled = true;
-                clearTimeout(timerId);
-                if (!data || data.length === 0) {
-                    return reject('ERROR: Timeout exceeded');
-                }
-                return resolve(data);
-            };
-
-            const finishReject = err => {
-                if (settled) return;
-                settled = true;
-                clearTimeout(timerId);
-                return reject(err);
-            };
+            const {
+                finishResolve,
+                finishReject
+            } = this.createCommandHandlers(resolve, reject);
 
             try {
                 let data;
@@ -116,6 +85,9 @@ export default class SerialPort extends DeviceConnection {
                     data = this.device.read(false, undefined, validMaxLen);
                 } else {
                     data = this.device.read(false);
+                }
+                if (!data || data.length === 0) {
+                    return finishReject(this.formatError('Timeout exceeded'));
                 }
                 return finishResolve(data);
             } catch (e) {

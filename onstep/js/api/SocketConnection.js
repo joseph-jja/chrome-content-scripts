@@ -7,17 +7,9 @@ import DeviceConnection from '#server/api/DeviceConnection.js';
 export default class SocketConnection extends DeviceConnection {
 
     #readLimitMaxCount = 10;
-    #readTimeLimit = 2000;
 
     constructor() {
-        super();
-    }
-
-    setReadTimeLimit(limit) {
-        if (isNaN(limit) || limit <= 0) {
-            return;
-        }
-        this.#readTimeLimit = Number(limit);
+        super(2000);
     }
 
     connect(options) {
@@ -48,7 +40,7 @@ export default class SocketConnection extends DeviceConnection {
                 socket.destroy();
                 this.device = undefined;
                 this.connected = false;
-                return reject('ERROR: ' + (err?.message ?? 'Unknown'));
+                return reject(this.formatError(err));
             };
 
             socket.once('close', () => {
@@ -77,7 +69,7 @@ export default class SocketConnection extends DeviceConnection {
             if (!hasResponse) {
                 socket.write(command, err => {
                     if (err) {
-                        return reject('ERROR: ' + (err?.message ?? 'Unknown'));
+                        return reject(this.formatError(err));
                     }
                     return resolve('no reply');
                 });
@@ -86,37 +78,16 @@ export default class SocketConnection extends DeviceConnection {
 
             const chunks = [];
             let readCount = 0;
-            let timerId = null;
-            let settled = false;
+            const validMaxLen = this.parseMaxReadLength(maxReadLength);
 
-            const parsedMaxLen = (maxReadLength !== undefined && maxReadLength !== null && maxReadLength !== '')
-                ? Number(maxReadLength)
-                : NaN;
-            const validMaxLen = Number.isInteger(parsedMaxLen) && parsedMaxLen > 0 ? parsedMaxLen : 0;
-
-            const cleanup = () => {
+            const {
+                finishResolve,
+                finishReject
+            } = this.createCommandHandlers(resolve, reject, () => {
                 socket.off('data', sendHandler);
                 socket.off('error', errorHandler);
                 socket.off('close', closeHandler);
-                if (timerId !== null) {
-                    clearTimeout(timerId);
-                    timerId = null;
-                }
-            };
-
-            const finishResolve = value => {
-                if (settled) return;
-                settled = true;
-                cleanup();
-                return resolve(value);
-            };
-
-            const finishReject = reason => {
-                if (settled) return;
-                settled = true;
-                cleanup();
-                return reject(reason);
-            };
+            });
 
             const sendHandler = msg => {
                 const results = msg.toString();
@@ -148,26 +119,16 @@ export default class SocketConnection extends DeviceConnection {
                 }
             };
 
-            const errorHandler = err => {
-                const msg = typeof err === 'string' ? err : (err?.message ?? 'Unknown');
-                return finishReject('ERROR: ' + msg);
-            };
-
-            const closeHandler = () => {
-                return finishReject('ERROR: Connection closed');
-            };
+            const errorHandler = err => finishReject(this.formatError(err));
+            const closeHandler = () => finishReject(this.formatError('Connection closed'));
 
             socket.on('data', sendHandler);
             socket.once('error', errorHandler);
             socket.once('close', closeHandler);
 
-            timerId = setTimeout(() => {
-                return finishReject('ERROR: Timeout exceeded');
-            }, this.#readTimeLimit);
-
             socket.write(command, err => {
                 if (err) {
-                    return finishReject('ERROR: ' + (err?.message ?? 'Unknown'));
+                    return finishReject(this.formatError(err));
                 }
             });
         });
