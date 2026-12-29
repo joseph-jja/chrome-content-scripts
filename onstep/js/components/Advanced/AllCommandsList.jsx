@@ -13,6 +13,9 @@ import {
 import checkHashtagResponse from 'js/data/checkHashtagResponse.js';
 import checkCommandsWithNoReply from 'js/data/noReplayCommands.js';
 import checkZeroResponse from 'js/data/zeroOneReply.js';
+import Container from 'js/components/base/Container.jsx';
+import CustomInput from 'js/components/base/CustomInput.jsx';
+import ErrorMessage from 'js/components/base/ErrorMessage.jsx';
 
 const {
     useSyncExternalStore,
@@ -21,6 +24,8 @@ const {
 } = React;
 
 const ONSTEP_OPTIONS_LIST_NAME = 'onstep_options_list';
+
+const ONSTEP_OPTIONS_ARRAY_STRINGS = [];
 
 function useCommandList() {
     const storageBox = useSyncExternalStore(StorageBox.subscribe, StorageBox.getSnapshot);
@@ -48,6 +53,7 @@ function useCommandList() {
 
 export default function AllCommandsList() {
     const [options, setOptions] = useState(null);
+    const [filterField, setFilterField] = useState(null);
     const data = useCommandList();
 
     const selectionFieldChange = (event) => {
@@ -68,18 +74,41 @@ export default function AllCommandsList() {
             }
         }
     }
+    
+    const setFilterFieldValue =  (event) => {
+        const value = event?.target?.value;
+        setFilterField(value);
+        if (ONSTEP_OPTIONS_ARRAY_STRINGS?.length === 0) {
+            if (data && Array.isArray(data) && data.length > 0) {
+                data.forEach(item => {
+                    const description = `${item?.data?.description}`;
+                    ONSTEP_OPTIONS_ARRAY_STRINGS.push(`${item?.key} | ${description} | ${item?.data?.reply}`);
+                });
+            }
+        } else {
+            if (value.length >= 3) {
+                const subset = ONSTEP_OPTIONS_ARRAY_STRINGS.find(item => item.includes(value));
+                console.log(subset);
+            }
+        }
+    }
 
     return (
+        <Container class="wrapper">
+        <CustomInput type="text" labelText="Filter" size="40"
+                id="filter-field" name="filter_field" inputValue={filterField}
+                placeholderText="Filter"
+                onInputChange={setFilterFieldValue}/>
+        <br/>
         <CustomSelect id="all-options" name="all_options"
                 labelText="All Commands" size="10"
                 onSelectChange={selectionFieldChange}>
                 {data?.map((item) => (
                     <CustomOption value={item?.key}>
-                        {item?.data?.description}&nbsp;&nbsp;
-                        {item?.key}&nbsp;&nbsp;
-                        {item?.data?.reply}
+                        {item?.key} | {item?.data?.description} | {item?.data?.reply}
                     </CustomOption>
                 ))}
             </CustomSelect>
+        </Container>
     )
 }
