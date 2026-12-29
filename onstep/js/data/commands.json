@@ -209,7 +209,7 @@
     },
     ":GX80#": {
         "description": "UT1 time",
-        "reply": "Reply: HH:MM:SS.ss#"
+        "reply": "Reply: HH:MM:SS#"
     },
     ":GX81#": {
         "description": "UT1 date",
@@ -377,7 +377,7 @@
     },
     ":GXEE#": {
         "description": "Mount coordinate mode (MOUNT_COORDS - 1)",
-        "reply": "Reply: 0#, 1#, ..."
+        "reply": "Reply: 0, 1, ... (no #)"
     },
     ":GXEF#": {
         "description": "Axis2 tangent-arm presence flag",
@@ -721,7 +721,7 @@
     },
     ":GX0A#": {
         "description": "Uploaded star actual HA",
-        "reply": "Reply: HH:MM:SS#"
+        "reply": "Reply: sHH:MM:SS#"
     },
     ":GX0B#": {
         "description": "Uploaded star actual Dec",
@@ -729,7 +729,7 @@
     },
     ":GX0C#": {
         "description": "Uploaded star mount HA",
-        "reply": "Reply: HH:MM:SS#"
+        "reply": "Reply: sHH:MM:SS#"
     },
     ":GX0D#": {
         "description": "Uploaded star mount Dec",
@@ -755,16 +755,16 @@
         "description": "Force model active",
         "reply": "Reply: 0 or 1"
     },
-    ":SX0A,HH:MM:SS#": {
-        "description": "Upload actual HA for current star",
+    ":SX0A,(s)HH:MM:SS#": {
+        "description": "Upload actual HA for current star; sign is optional",
         "reply": "Reply: 0 or 1"
     },
     ":SX0B,sDD*MM:SS#": {
         "description": "Upload actual Dec for current star",
         "reply": "Reply: 0 or 1"
     },
-    ":SX0C,HH:MM:SS#": {
-        "description": "Upload mount HA for current star",
+    ":SX0C,(s)HH:MM:SS#": {
+        "description": "Upload mount HA for current star; sign is optional",
         "reply": "Reply: 0 or 1"
     },
     ":SX0D,sDD*MM:SS#": {
@@ -772,7 +772,7 @@
         "reply": "Reply: 0 or 1"
     },
     ":SX0E,n#": {
-        "description": "Upload pier side and advance to next star",
+        "description": "Upload pier side (-1 west, 1 east) and advance to next star",
         "reply": "Reply: 0 or 1"
     },
     ":GX92#": {
