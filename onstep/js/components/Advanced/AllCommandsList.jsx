@@ -87,7 +87,7 @@ export default function AllCommandsList() {
             }
         } else {
             if (value.length >= 3) {
-                const subset = ONSTEP_OPTIONS_ARRAY_STRINGS.find(item => item.includes(value));
+                const subset = ONSTEP_OPTIONS_ARRAY_STRINGS.filter(item => item.includes(value));
                 console.log(subset);
             }
         }
