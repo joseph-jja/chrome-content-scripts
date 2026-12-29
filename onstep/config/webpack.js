@@ -45,6 +45,10 @@ const CONFIG = {
                 use: {
                     loader: 'swc-loader',
                     options: {
+                        env: {
+                            targets: "defaults",
+                            debug: true
+                        },
                         jsc: {
                             parser: {
                                 syntax: 'ecmascript', // Use 'ecmascript' for JS only
