@@ -291,7 +291,19 @@
         "description": "Set elevation in meters",
         "reply": "Reply: 0 or 1"
     },
-    ":W0# .. :W3#": {
+    ":W0#": {
+        "description": "Select active site slot",
+        "reply": "Reply: [none]"
+    },
+    ":W1#": {
+        "description": "Select active site slot",
+        "reply": "Reply: [none]"
+    },
+    ":W2#": {
+        "description": "Select active site slot",
+        "reply": "Reply: [none]"
+    },
+    ":W3#": {
         "description": "Select active site slot",
         "reply": "Reply: [none]"
     },
@@ -535,7 +547,39 @@
         "description": "Alignment status: max stars, current star, last required star",
         "reply": "Reply: mno#"
     },
-    ":A1# .. :A9#": {
+    ":A1#": {
+        "description": "Start manual alignment with that many stars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":A2#": {
+        "description": "Start manual alignment with that many stars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":A3#": {
+        "description": "Start manual alignment with that many stars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":A4#": {
+        "description": "Start manual alignment with that many stars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":A5#": {
+        "description": "Start manual alignment with that many stars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":A6#": {
+        "description": "Start manual alignment with that many stars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":A7#": {
+        "description": "Start manual alignment with that many stars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":A8#": {
+        "description": "Start manual alignment with that many stars",
+        "reply": "Reply: 0 or 1"
+    },
+    ":A9#": {
         "description": "Start manual alignment with that many stars",
         "reply": "Reply: 0 or 1"
     },
@@ -739,7 +783,55 @@
         "description": "Uploaded star pier side, then advances star index",
         "reply": "Reply: n#"
     },
-    ":SX00,n# .. :SX0d,n#": {
+    ":SX00,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX01,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX02,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX03,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX04,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX05,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX06,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX07,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX08,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX0a,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX0b,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX0c,n#": {
+        "description": "Set alignment model coefficients listed above",
+        "reply": "Reply: 0 or 1"
+    },
+    ":SX0d,n#": {
         "description": "Set alignment model coefficients listed above",
         "reply": "Reply: 0 or 1"
     },
@@ -939,7 +1031,43 @@
         "description": "Slew rate preset, half current goto rate",
         "reply": "Reply: [none]"
     },
-    ":R0# .. :R9#": {
+    ":R0#": {
+        "description": "Numeric guide-rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":R1#": {
+        "description": "Numeric guide-rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":R2#": {
+        "description": "Numeric guide-rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":R3#": {
+        "description": "Numeric guide-rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":R4#": {
+        "description": "Numeric guide-rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":R5#": {
+        "description": "Numeric guide-rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":R6#": {
+        "description": "Numeric guide-rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":R7#": {
+        "description": "Numeric guide-rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":R8#": {
+        "description": "Numeric guide-rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":R9#": {
         "description": "Numeric guide-rate preset",
         "reply": "Reply: [none]"
     },
@@ -1243,7 +1371,27 @@
         "description": "Get active focuser number",
         "reply": "Reply: n"
     },
-    ":FA1# .. :FA6#": {
+    ":FA1#": {
+        "description": "Select active focuser",
+        "reply": "Reply: 0 or 1"
+    },
+    ":FA2#": {
+        "description": "Select active focuser",
+        "reply": "Reply: 0 or 1"
+    },
+    ":FA3#": {
+        "description": "Select active focuser",
+        "reply": "Reply: 0 or 1"
+    },
+    ":FA4#": {
+        "description": "Select active focuser",
+        "reply": "Reply: 0 or 1"
+    },
+    ":FA5#": {
+        "description": "Select active focuser",
+        "reply": "Reply: 0 or 1"
+    },
+    ":FA6#": {
         "description": "Select active focuser",
         "reply": "Reply: 0 or 1"
     },
@@ -1351,7 +1499,39 @@
         "description": "Stop focuser",
         "reply": "Reply: [none]"
     },
-    ":F1# .. :F9#": {
+    ":F1#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":F2#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":F3#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":F4#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":F5#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":F6#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":F7#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":F8#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":F9#": {
         "description": "Set move/goto rate preset",
         "reply": "Reply: [none]"
     },
@@ -1403,7 +1583,27 @@
         "description": "Move to home",
         "reply": "Reply: [none]"
     },
-    ":GXU4# .. :GXU9#": {
+    ":GXU4#": {
+        "description": "Driver status for focuser axes that expose Axis.command.cpp",
+        "reply": "Reply: flags"
+    },
+    ":GXU5#": {
+        "description": "Driver status for focuser axes that expose Axis.command.cpp",
+        "reply": "Reply: flags"
+    },
+    ":GXU6#": {
+        "description": "Driver status for focuser axes that expose Axis.command.cpp",
+        "reply": "Reply: flags"
+    },
+    ":GXU7#": {
+        "description": "Driver status for focuser axes that expose Axis.command.cpp",
+        "reply": "Reply: flags"
+    },
+    ":GXU8#": {
+        "description": "Driver status for focuser axes that expose Axis.command.cpp",
+        "reply": "Reply: flags"
+    },
+    ":GXU9#": {
         "description": "Driver status for focuser axes that expose Axis.command.cpp",
         "reply": "Reply: flags"
     },
@@ -1439,7 +1639,39 @@
         "description": "Stop motion",
         "reply": "Reply: [none]"
     },
-    ":r1# .. :r9#": {
+    ":r1#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":r2#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":r3#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":r4#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":r5#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":r6#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":r7#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":r8#": {
+        "description": "Set move/goto rate preset",
+        "reply": "Reply: [none]"
+    },
+    ":r9#": {
         "description": "Set move/goto rate preset",
         "reply": "Reply: [none]"
     },
