@@ -48,6 +48,7 @@ export default function AllCommandsList() {
     const data = useCommandList();
 
     const selectionFieldChange = (event) => {
+        const tgt = event?.target;
 
 
     }
