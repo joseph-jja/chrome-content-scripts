@@ -117,9 +117,7 @@ export default function ToggleTracking() {
         }
         const cmd = targetObj.options[targetObj.selectedIndex].value.trim();
         if (cmd && cmd.length > 0) {
-            const [err, results] = await PromiseWrapper(sendCommand({
-                command: cmd
-            }));
+            const [err, results] = await PromiseWrapper(sendCommand(cmd));
             if (err || results !== 0) {
                 setAlignmentError(err || results);
             } else {
