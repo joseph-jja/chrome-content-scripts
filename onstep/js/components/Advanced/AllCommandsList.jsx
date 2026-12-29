@@ -10,6 +10,9 @@ import {
     safeParse,
     safeStringify
 } from 'js/utils/jsonUtils.js';
+import checkHashtagResponse from 'js/data/checkHashtagResponse.js';
+import checkCommandsWithNoReply from 'js/data/noReplayCommands.js';
+import checkZeroResponse from 'js/data/zeroOneReply.js';
 
 const {
     useSyncExternalStore,
@@ -48,9 +51,22 @@ export default function AllCommandsList() {
     const data = useCommandList();
 
     const selectionFieldChange = (event) => {
-        const tgt = event?.target;
-
-
+        const targetObj = event?.target;
+        if (!targetObj) {
+            return;
+        }
+        const cmd = targetObj.options[targetObj.selectedIndex].value.trim();
+        if (cmd && cmd.length > 0) {
+            if (checkZeroResponse(cmd)) {
+                console.log('Boolean command: ', cmd);
+            } else if (checkHashtagResponse(cmd)) {
+                console.log('Hashtag command: ', cmd);
+            } else if (checkCommandsWithNoReply(cmd)) {
+                console.log('No Reply command: ', cmd);
+            } else {
+                console.log('Other type of command: ', cmd);
+            }
+        }
     }
 
     return (
