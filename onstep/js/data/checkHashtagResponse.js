@@ -1,30 +1,8 @@
-const COMMANDS_WITH_HASHTAG_END_REPLY = [
-    ':Gg#',
-    ':GgH#',
-    ':Gt#',
-    ':GtH#',
-    ':GA#',
-    ':GAH#',
-    ':GD#',
-    ':GDH#',
-    ':GZ#',
-    ':GZH#',
-    ':GX40#',
-    ':GX41#',
-    ':Gd#',
-    ':GdH#',
-    ':Gal#',
-    ':GaH#',
-    ':Gz#',
-    ':GzH#',
-    ':GX0B#',
-    ':GX0D#',
-    ':Gh#',
-    ':Go#',
-    ':rG#'
-];
+import commands from '/js/data/commands.json' with { type: 'json' };
 
-
+const COMMANDS_WITH_HASHTAG_END_REPLY = commands.filter(cmd => {
+    cmd.isHashTag === true;
+});
 const checkHashtagResponse = command => {
     const results = COMMANDS_WITH_HASHTAG_END_REPLY.find(item => {
         return command.startsWith(item);
