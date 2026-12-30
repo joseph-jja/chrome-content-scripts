@@ -35,15 +35,15 @@ export default function MainApp() {
             <CustomButton id="setup" 
                 enabled={tabField === 'setup'}
                 onButtonClick={showSetupTag}>Setup</CustomButton> 
+            <CustomButton id="align"
+                enabled={tabField === 'align'}
+                onButtonClick={showSetupTag}>Align</CustomButton>
             <CustomButton id="tracking"
                 enabled={tabField === 'tracking'}
                 onButtonClick={showSetupTag}>Tracking</CustomButton>
             <CustomButton id="movement"
                 enabled={tabField === 'movement'}
                 onButtonClick={showSetupTag}>Movement</CustomButton>
-            <CustomButton id="align"
-                enabled={tabField === 'align'}
-                onButtonClick={showSetupTag}>Align</CustomButton>
             <CustomButton id="advanced"
                 enabled={tabField === 'advanced'}
                 onButtonClick={showSetupTag}>Advanced</CustomButton>
