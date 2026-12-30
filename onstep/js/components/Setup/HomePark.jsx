@@ -13,6 +13,17 @@ const {
     useEffect
 } = React;
 
+
+/* 
+| `:hP#` | `0/1` | Park mount |
+| `:hQ#` | `0/1` | Set current position as park |
+| `:hR#` | `0/1` | Unpark mount |
+| `:h?#` | `hasSense,axis1Offset,axis2Offset#` | Home status. Source comment mentions auto-home, but current code returns 3 fields only. |
+| `:hC#` | none | Move to home |
+| `:hF#` | none | Reset mount at home/cold-start position |
+
+Repeated `:hC#` requests w
+*/
 export default function HomePark() {
     const [homeStatus, setHomeStatus] = useState('');
     const [parkEnable, setParkEnable] = useState(false);
