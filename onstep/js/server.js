@@ -129,9 +129,14 @@ server.get('/command', (req, res) => {
 
     // client needs to tell us some things
     const command = decodeURIComponent(req.query?.command || '');
+
+    // in the event that these values are not sent
+    // we try to look them up in their respective command files
     const isBoolean = safeParse(req.query?.isBoolean) || zeroOneReply(command);
     const hasResponse = safeParse(req.query?.hasResponse) || noReplayCommands(command);
     const terminatorCharacter = req.query?.terminatorCharacter || checkHashtagResponse(command);
+
+    // this gets defaulted in the serialcom module
     const maxReadLength = req.query?.maxReadLength;
 
     connection.sendCommand(command, isBoolean,
