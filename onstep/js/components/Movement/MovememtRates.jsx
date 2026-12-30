@@ -38,10 +38,6 @@ export default function MovememtRates() {
             cmd = ':RS#';
             setMoveToggle(targetId);
             StorageBox.setItem('move', targetId);
-        } else if (targetId === 'go-home') {
-            cmd = ':hC#';
-            setMoveToggle(targetId);
-            StorageBox.setItem('move', targetId);
         }
         if (cmd) {
             const [err, results] = await PromiseWrapper(sendCommand(cmd, false, false));
@@ -73,10 +69,6 @@ export default function MovememtRates() {
                     Slew
                 </CustomButton>
             </CustomFieldset>   
-            <CustomFieldset legendtext="Home">
-                 <CustomButton id="go-home" 
-                    onButtonClick={setMove}>Go Home</CustomButton>
-            </CustomFieldset> 
             <ErrorMessage>{moveError}</ErrorMessage>                
         </Container>
     );
