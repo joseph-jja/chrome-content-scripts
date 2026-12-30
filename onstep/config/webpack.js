@@ -34,7 +34,8 @@ const CONFIG = {
             path.join(baseDir, "js")
         ],
         alias: {
-            'js': `${baseDir}/js`
+            'js': `${baseDir}/js`,
+            '#server': `${baseDir}/js`
         },
         extensions: ['.js', '.jsx']
     },
