@@ -30,6 +30,6 @@ export const dumpCommands = cmdType =>
             throw new Error(`Invalid command type: ${cmdType}!`);
         }
     });
-});
+};
 
 dumpCommands(IS_BOOLEAN_COMMAND);
