@@ -32,6 +32,33 @@ export default function HomePark() {
     const [resetHomePosition, setResetHomePosition] = useState(false);
     const [unParkMount, setUnParkMount] = useState(false);
 
+    const updateHomeParkState = (event) => {
+        const targetId = event.target.id;
+        switch (targetId) {
+            case 'park-mount':
+                setParkEnable(!parkEnable);
+                break;
+            case 'unpark-mount':
+                setUnParkMount(!unParkMount);
+                break;
+            case 'update-park-mount-position':
+                setUpdateParkMountPosition(!updateParkMountPosition);
+                break;
+            case 'home-status':
+                setHomeStatus(!homeStatus);
+                break;
+            case 'move-to-home':
+                setMoveToHome(!moveToHome);
+                break;
+            case 'reset-home-position':
+                setResetHomePosition(!resetHomePosition);
+                break;
+            default:
+                console.warn('Unknown target ID:', targetId);
+                break;
+        }
+    };
+    
     return (
         <CustomFieldset legendtext="Home / Park">
             <CustomButton id="park-mount"
