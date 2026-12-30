@@ -1,7 +1,6 @@
 import React from 'react';
 
-import CustomButton from 'js/components/base/CustomButton.jsx';import React from 'react';
-
+import CustomButton from 'js/components/base/CustomButton.jsx';
 import CustomButton from 'js/components/base/CustomButton.jsx';
 import ErrorMessage from 'js/components/base/ErrorMessage.jsx';
 import CustomFieldset from 'js/components/base/CustomFieldset.jsx';
