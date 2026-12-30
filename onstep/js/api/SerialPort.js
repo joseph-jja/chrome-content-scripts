@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const basedir = process.cwd();
 const serialcom = require(`${basedir}/serialcom/build/Release/serialcom.node`);
 
-const TIMEOUT = 1500;
+const TIMEOUT = 6500;
 
 export default class SerialPort extends DeviceConnection {
 
