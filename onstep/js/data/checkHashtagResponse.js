@@ -1,4 +1,4 @@
-import commands from '/js/data/commands.json' with { type: 'json' };
+import commands from '#server/data/commands.json' with { type: 'json' };
 
 const COMMANDS_WITH_HASHTAG_END_REPLY = Object.keys(commands).filter(cmd => {
     cmd.isHashTag === true;
