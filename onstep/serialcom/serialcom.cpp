@@ -20,9 +20,9 @@
 // to see how long to wait when no data is to read
 // so that we do not try to read forever
 // also multiply by VTIME 
-// this will calculate timeout 60 * 10 + 60 * 0.25 = 600ms + 15s 
+// this will calculate timeout 30 * 10 + 30 * 0.2 = 300ms + 6s 
 #define READ_SLEEP_DELAY  10 // micro second delay between reads
-#define MAX_READ_COUNT 60   // number of times to try to read in data 
+#define MAX_READ_COUNT 30   // number of times to try to read in data 
 
 // Global file stream (for simplicity; real apps might manage this per-instance or context)
 int fd = -1;
@@ -94,9 +94,9 @@ int configure_port(int fd, speed_t speed) {
 
     // --- Setting Control Characters (VMIN/VTIME) ---
     // VMIN = 0: Minimum number of characters to read (0 means don't wait for minimum)
-    // VTIME = 10: Timeout in 2.5 * 0.1 seconds (0.25 second) for non-canonical read
+    // VTIME = 2: Timeout in 2 * 0.1 seconds (0.2 second) for non-canonical read
     tty.c_cc[VMIN]  = 0;
-    tty.c_cc[VTIME] = 2.5; // Timeout = 0.25 second
+    tty.c_cc[VTIME] = 2; // Timeout = 0.2 second
 
     // Flush pending data and apply the new configuration
     if (tcsetattr(fd, TCSANOW, &tty) != 0) {
