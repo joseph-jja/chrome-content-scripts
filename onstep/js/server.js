@@ -20,6 +20,7 @@ import {
 import getListOfVisibleStars from '#server/utils/getVisibleStars.js';
 import * as connection from '#server/routes/connection.js';
 import getStarView from '#server/routes/getStarView.js';
+import checkHashtagResponse from '#server/data/checkHashtagResponse.js';
 
 const basedir = process.cwd();
 
