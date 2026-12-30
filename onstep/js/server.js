@@ -139,6 +139,8 @@ server.get('/command', (req, res) => {
     // this gets defaulted in the serialcom module
     const maxReadLength = req.query?.maxReadLength;
 
+    console.log('Command to send: ', command, ' is boolean: ', isBoolean, ' has response: ', hasResponse, ' termination char: ' + terminatorCharacter);
+
     connection.sendCommand(command, isBoolean,
         hasResponse, terminatorCharacter, maxReadLength).then(resp => {
 
