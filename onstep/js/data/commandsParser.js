@@ -8,7 +8,7 @@ export const IS_HASHTAG_COMMAND = true;
 export const IS_NO_REPLY_COMMAND = true;
 export const IS_OTHER_COMMAND = true;
 
-export const dumpCommands = cmdType => 
+export const dumpCommands = cmdType => {
     Object.keys(jsonData).forEach(command => {
 
         const reply = jsonData[command].reply.trim();
