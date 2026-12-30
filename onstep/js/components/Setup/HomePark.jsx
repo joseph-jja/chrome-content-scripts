@@ -1,6 +1,5 @@
 import React from 'react';
 
-import CustomInput from 'js/components/base/CustomInput.jsx';
 import CustomButton from 'js/components/base/CustomButton.jsx';
 import ErrorMessage from 'js/components/base/ErrorMessage.jsx';
 import CustomFieldset from 'js/components/base/CustomFieldset.jsx';
@@ -15,7 +14,12 @@ const {
 } = React;
 
 export default function HomePark() {
-
+    const [homeStatus, setHomeStatus] = useState('');
+    const [parkEnable, setParkEnable] = useState(false);
+    const [updateParkMountPosition, setUpdateParkMountPosition] = useState(false);
+    const [moveToHome, setMoveToHome] = useState(false);
+    const [resetHomePosition, setResetHomePosition] = useState(false);
+    const [unParkMount, setUnParkMount] = useState(false);
 
     return (
         <CustomFieldset legendtext="Home / Park">
@@ -25,29 +29,29 @@ export default function HomePark() {
                 Park
             </CustomButton>
             <CustomButton id="unpark-mount"
-                enabled={parkEnable === 'unpark-mount'}
-                onButtonClick={setParkEnable}>
+                enabled={unParkMount === 'unpark-mount'}
+                onButtonClick={setUnParkMount}>
                 Unpark
             </CustomButton>
-            <CustomButton id="set-park-mount"
-                enabled={trackingToggle === 'set-park-mount'}
-                onButtonClick={setTracking}>
+            <CustomButton id="update-park-mount-position"
+                enabled={updateParkMountPosition === 'update-park-mount-position'}
+                onButtonClick={setUpdateParkMountPosition}>
                 Set Current Position as Park
             </CustomButton>
             <br />
             <CustomButton id="home-status"
-                enabled={trackingToggle === 'home-status'}
-                onButtonClick={setTracking}>
+                enabled={homeStatus === 'home-status'}
+                onButtonClick={setHomeStatus}>
                 Home Status
             </CustomButton>
             <CustomButton id="move-to-home"
-                enabled={trackingToggle === 'move-to-home'}
-                onButtonClick={setTracking}>
+                enabled={moveToHome === 'move-to-home'}
+                onButtonClick={setMoveToHome}>
                 Move To Home
             </CustomButton>
             <CustomButton id="reset-home-position"
-                enabled={trackingToggle === 'reset-home-position'}
-                onButtonClick={setTracking}>
+                enabled={resetHomePosition === 'reset-home-position'}
+                onButtonClick={setResetHomePosition}>
                 Reset Mount Home Position
             </CustomButton>
         </CustomFieldset>
