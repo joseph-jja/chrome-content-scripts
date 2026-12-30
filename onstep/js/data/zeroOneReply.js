@@ -1,6 +1,6 @@
 import commands from '/js/data/commands.json' with { type: 'json' };
 
-const COMMANDS_WITH_ZERO_OR_ONE_REPLY = commands.filter(cmd => {
+const COMMANDS_WITH_ZERO_OR_ONE_REPLY = Object.keys(commands).filter(cmd => {
     cmd.isBoolean === true;
 });
 

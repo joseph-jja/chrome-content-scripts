@@ -17,7 +17,6 @@ import {
     safeParse,
     safeStringify
 } from '#server/utils/jsonUtils.js';
-import checkCommandsWithNoReply from '#server/data/noReplayCommands.js';
 import getListOfVisibleStars from '#server/utils/getVisibleStars.js';
 import * as connection from '#server/routes/connection.js';
 import getStarView from '#server/routes/getStarView.js';
@@ -42,14 +41,14 @@ const menu = Menu.buildFromTemplate([{
 }, {
     label: 'Edit',
     submenu: [{
-            role: 'cut'
-        },
-        {
-            role: 'copy'
-        },
-        {
-            role: 'paste'
-        }
+        role: 'cut'
+    },
+    {
+        role: 'copy'
+    },
+    {
+        role: 'paste'
+    }
     ]
 }]);
 Menu.setApplicationMenu(menu);
@@ -129,21 +128,19 @@ server.get('/command', (req, res) => {
     const command = decodeURIComponent(req.query?.command || '');
     const isBoolean = safeParse(req.query?.isBoolean);
     const parsedHasResponse = safeParse(req.query?.hasResponse);
-    const hasResponse = parsedHasResponse !== undefined
-        ? parsedHasResponse
-        : !checkCommandsWithNoReply(command);
+    const hasResponse = parsedHasResponse;
     const terminatorCharacter = req.query?.terminatorCharacter;
     const maxReadLength = req.query?.maxReadLength;
 
     connection.sendCommand(command, isBoolean,
         hasResponse, terminatorCharacter, maxReadLength).then(resp => {
 
-        console.log('Command sent ', command, ' response: ' + resp);
-        res.send('Command response: ' + resp);
-    }).catch(e => {
-        console.log('Failed to send command');
-        res.send('Command failed: ' + e);
-    });
+            console.log('Command sent ', command, ' response: ' + resp);
+            res.send('Command response: ' + resp);
+        }).catch(e => {
+            console.log('Failed to send command');
+            res.send('Command failed: ' + e);
+        });
 });
 
 server.get('/disconnect', async (req, res) => {
@@ -177,11 +174,11 @@ server.get('/listofstars', (req, res) => {
 
     getStarView(ASTRONOMY_API, authToken,
         latitude, longitude, ra, dec).then(async resp => {
-        const results = await resp.text();
-        res.status(200).send(results);
-    }).catch(e => {
-        res.status(500).send(e?.message || String(e));
-    });
+            const results = await resp.text();
+            res.status(200).send(results);
+        }).catch(e => {
+            res.status(500).send(e?.message || String(e));
+        });
 });
 
 server.listen(LISTEN_PORT, () => {
