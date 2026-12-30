@@ -129,10 +129,9 @@ server.get('/command', (req, res) => {
 
     // client needs to tell us some things
     const command = decodeURIComponent(req.query?.command || '');
-    const isBoolean = safeParse(req.query?.isBoolean);
-    const parsedHasResponse = safeParse(req.query?.hasResponse);
-    const hasResponse = parsedHasResponse;
-    const terminatorCharacter = req.query?.terminatorCharacter;
+    const isBoolean = safeParse(req.query?.isBoolean) || zeroOneReply(command);
+    const hasResponse = safeParse(req.query?.hasResponse) || noReplayCommands(command);
+    const terminatorCharacter = req.query?.terminatorCharacter || checkHashtagResponse(command);
     const maxReadLength = req.query?.maxReadLength;
 
     connection.sendCommand(command, isBoolean,
