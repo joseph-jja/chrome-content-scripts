@@ -1,3 +1,4 @@
+// run this when the commands.json is changed
 import fs from 'node:fs';
 
 const rawdata = fs.readFileSync('./js/data/commands.json');
