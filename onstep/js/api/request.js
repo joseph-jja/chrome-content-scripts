@@ -31,7 +31,11 @@ export function setupConnection(commandOption) {
 export function sendCommand(command = '', isBoolean,
     hasResponse, terminatorCharacter, maxReadLength) {
 
-    const url = `/command/?command=${encodeURIComponent(command)}&isBoolean=${isBoolean}&hasResponse=${hasResponse}&terminatorCharacter=${encodeURIComponent(terminatorCharacter)}&maxReadLength=${maxReadLength}`;
+    const isBooleanParam = isBoolean ? '&isBoolean=true' : '&isBoolean=false';
+    const hasResponseParam = hasResponse ? '&hasResponse=true' : '&hasResponse=false';
+    const terminatorCharacterParam = terminatorCharacter ? `&terminatorCharacter=${encodeURIComponent(terminatorCharacter)}` : '';
+    const maxReadLengthParam = maxReadLength ? `&maxReadLength=${maxReadLength}` : '';
+    const url = `/command/?command=${encodeURIComponent(command)}${isBooleanParam}${hasResponseParam}${terminatorCharacterParam}${maxReadLengthParam}`;
     return request(url);
 }
 
