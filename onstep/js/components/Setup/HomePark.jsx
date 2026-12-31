@@ -31,13 +31,13 @@ export default function HomePark() {
     const [resetHomePosition, setResetHomePosition] = useState(false);
     const [unParkMount, setUnParkMount] = useState(false);
 
-    const updateHomeParkState = (event) => {
+    const updateHomeParkState = async (event) => {
         const targetId = event.target.id;
         const commands = [];
         switch (targetId) {
             case 'park-mount':
                 setParkEnable(!parkEnable);
-		commands.push({
+                commands.push({
                     command: ':hP#',
                     isBoolean: true,
                     hasResponse: true
@@ -45,47 +45,65 @@ export default function HomePark() {
                 break;
             case 'unpark-mount':
                 setUnParkMount(!unParkMount);
-		commands.push({
-                    command: ':hQ#',
+                commands.push({
+                    command: ':hR#',
                     isBoolean: true,
                     hasResponse: true
                 });
                 break;
             case 'update-park-mount-position':
                 setUpdateParkMountPosition(!updateParkMountPosition);
-		commands.push({
-                    command: ':hR#',
+                commands.push({
+                    command: ':hQ#',
                     isBoolean: true,
                     hasResponse: true
                 });
                 break;
             case 'home-status':
                 setHomeStatus(!homeStatus);
-		commands.push({
+                commands.push({
                     command: ':h?#',
-                    isBoolean: true,
-                    hasResponse: true
+                    isBoolean: false,
+                    hasResponse: true,
+                    terminatorCharacter: '#'
                 });
                 break;
             case 'move-to-home':
                 setMoveToHome(!moveToHome);
-		commands.push({
+                commands.push({
                     command: ':hC#',
-                    isBoolean: true,
-                    hasResponse: true
+                    isBoolean: false,
+                    hasResponse: false
                 });
                 break;
             case 'reset-home-position':
                 setResetHomePosition(!resetHomePosition);
-		commands.push({
+                commands.push({
                     command: ':hF#',
-                    isBoolean: true,
-                    hasResponse: true
+                    isBoolean: false,
+                    hasResponse: false
                 });
                 break;
             default:
                 console.warn('Unknown target ID:', targetId);
                 break;
+        }
+        if (commands.length > 0) {
+            try {
+                commands.push({
+                    command: ':h?#',
+                    isBoolean: false,
+                    hasResponse: true,
+                    terminatorCharacter: '#'
+                });
+                const results = await daisyChainBooleanCommands(commands);
+                if (results) {
+
+                }
+            }
+            catch (error) {
+                console.error('Error updating home park state:', error);
+            }
         }
     };
 

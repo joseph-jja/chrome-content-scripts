@@ -35,7 +35,7 @@ export async function daisyChainBooleanCommands(commands = []) {
         } else {
             response.push(result || '');
         }
-        sleep(50);
+        await sleep(50);
         i++;
     }
     return response;
