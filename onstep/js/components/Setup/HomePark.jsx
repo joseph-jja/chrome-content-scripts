@@ -33,6 +33,7 @@ export default function HomePark() {
 
     const updateHomeParkState = (event) => {
         const targetId = event.target.id;
+        const commands = [];
         switch (targetId) {
             case 'park-mount':
                 setParkEnable(!parkEnable);
