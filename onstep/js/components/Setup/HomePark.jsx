@@ -37,21 +37,51 @@ export default function HomePark() {
         switch (targetId) {
             case 'park-mount':
                 setParkEnable(!parkEnable);
+		commands.push({
+                    command: ':hP#',
+                    isBoolean: true,
+                    hasResponse: true
+                });
                 break;
             case 'unpark-mount':
                 setUnParkMount(!unParkMount);
+		commands.push({
+                    command: ':hQ#',
+                    isBoolean: true,
+                    hasResponse: true
+                });
                 break;
             case 'update-park-mount-position':
                 setUpdateParkMountPosition(!updateParkMountPosition);
+		commands.push({
+                    command: ':hR#',
+                    isBoolean: true,
+                    hasResponse: true
+                });
                 break;
             case 'home-status':
                 setHomeStatus(!homeStatus);
+		commands.push({
+                    command: ':h?#',
+                    isBoolean: true,
+                    hasResponse: true
+                });
                 break;
             case 'move-to-home':
                 setMoveToHome(!moveToHome);
+		commands.push({
+                    command: ':hC#',
+                    isBoolean: true,
+                    hasResponse: true
+                });
                 break;
             case 'reset-home-position':
                 setResetHomePosition(!resetHomePosition);
+		commands.push({
+                    command: ':hF#',
+                    isBoolean: true,
+                    hasResponse: true
+                });
                 break;
             default:
                 console.warn('Unknown target ID:', targetId);
