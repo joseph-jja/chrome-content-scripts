@@ -24,7 +24,7 @@ export function getKnownStarList(latitude, longitude) {
 }
 
 export function setupConnection(commandOption) {
-    const url = `/setup/?command=${encodeURIComponent(commandOption)}`;
+    const url = `/setup?command=${encodeURIComponent(commandOption)}`;
     return request(url);
 }
 
@@ -35,7 +35,7 @@ export function sendCommand(command = '', isBoolean,
     const hasResponseParam = hasResponse ? '&hasResponse=true' : '&hasResponse=false';
     const terminatorCharacterParam = terminatorCharacter ? `&terminatorCharacter=${encodeURIComponent(terminatorCharacter)}` : '';
     const maxReadLengthParam = maxReadLength ? `&maxReadLength=${maxReadLength}` : '';
-    const url = `/command/?command=${encodeURIComponent(command)}${isBooleanParam}${hasResponseParam}${terminatorCharacterParam}${maxReadLengthParam}`;
+    const url = `/command?command=${encodeURIComponent(command)}${isBooleanParam}${hasResponseParam}${terminatorCharacterParam}${maxReadLengthParam}`;
     return request(url);
 }
 

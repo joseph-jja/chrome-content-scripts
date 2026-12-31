@@ -37,6 +37,7 @@ export default function ToggleTracking() {
     const [alignmentError, setAlignmentError] = useState('');
     const [rightAscention, setRightAscention] = useState('');
     const [declination, setDeclination] = useState('');
+    const [magnitude, setMagnitude] = useState('');
     const [knownStarList, setKnownStarList] = useState([]);
     const [knownStarDetails, setKnownStarDetails] = useState(undefined);
     const [errorMsg, setErrorMsg] = useState('');
@@ -84,6 +85,7 @@ export default function ToggleTracking() {
             if (starCoords) {
                 setRightAscention(starCoords.ra);
                 setDeclination(starCoords.dec);
+                setMagnitude(starCoords.mag);
             }
         }
     };
@@ -166,6 +168,8 @@ export default function ToggleTracking() {
                 <span>RA: {rightAscention}</span>
                 <br />
                 <span>Dec: {declination}</span>
+                <br />
+                <span>Magnitude: {magnitude}</span>
             </section>
             {/*<section>Scope Position: 
               <br/>
