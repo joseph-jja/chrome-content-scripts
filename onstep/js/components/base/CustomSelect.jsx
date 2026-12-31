@@ -1,4 +1,5 @@
 import React from 'react';
+import CustomOption from './CustomOption';
 
 export default function CustomSelect(props) {
 
@@ -8,15 +9,25 @@ export default function CustomSelect(props) {
         onSelectChange,
         labelText = '',
         children,
-        size
+        size,
+        options,
+        width = 'auto'
     } = props;
+
+    function renderOptions() {
+        return options?.map((option) => (
+            <CustomOption value={option?.value}>
+                {option?.text}
+            </CustomOption>
+        ));
+    }
 
     return (
         <>
-            <label for={name}>{labelText}:&nbsp;</label>  
+            <label for={name}>{labelText}:&nbsp;</label>
             <select id={id} name={name} size={size}
-                onChange={onSelectChange}>
-                {children}
+                onChange={onSelectChange} style={{ width }}>
+                {options ? renderOptions() : children}
             </select>
         </>
     );

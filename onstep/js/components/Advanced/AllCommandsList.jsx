@@ -1,7 +1,7 @@
 import React from 'react';
 
 import CustomSelect from 'js/components/base/CustomSelect.jsx';
-import CustomOption from 'js/components/base/CustomOption.jsx';
+import CustomButton from 'js/components/base/CustomButton.jsx';
 import {
     getCommandList
 } from 'js/api/request.js';
@@ -51,10 +51,23 @@ function useCommandList() {
     return data;
 }
 
+const getAllOptions = data => {
+    return data?.map(item => {
+        return {
+            value: item?.key,
+            text: `${item?.key} | ${item?.data?.description} | ${item?.data?.reply}`
+        };
+    });
+}
+
 export default function AllCommandsList() {
     const [options, setOptions] = useState(null);
     const [filterField, setFilterField] = useState(null);
     const data = useCommandList();
+
+    useEffect(() => {
+        setOptions(getAllOptions(data));
+    }, [data]);
 
     const selectionFieldChange = (event) => {
         const targetObj = event?.target;
@@ -73,41 +86,50 @@ export default function AllCommandsList() {
                 console.log('Other type of command: ', cmd);
             }
         }
-    }
-    
-    const setFilterFieldValue =  (event) => {
+    };
+
+    const setFilterFieldValue = (event) => {
         const value = event?.target?.value;
         setFilterField(value);
         if (ONSTEP_OPTIONS_ARRAY_STRINGS?.length === 0) {
             if (data && Array.isArray(data) && data.length > 0) {
                 data.forEach(item => {
                     const description = `${item?.data?.description}`;
-                    ONSTEP_OPTIONS_ARRAY_STRINGS.push(`${item?.key} | ${description} | ${item?.data?.reply}`);
+                    ONSTEP_OPTIONS_ARRAY_STRINGS.push({
+                        value: item?.key,
+                        text: `${item?.key} | ${description} | ${item?.data?.reply}`
+                    });
                 });
             }
         } else {
             if (value.length >= 3) {
-                const subset = ONSTEP_OPTIONS_ARRAY_STRINGS.filter(item => item.includes(value));
-                console.log(subset);
+                const subset = ONSTEP_OPTIONS_ARRAY_STRINGS.filter(item => item?.text?.includes(value));
+                setOptions(subset);
+            } else {
+                setOptions(getAllOptions(data));
             }
         }
-    }
+    };
+
+    const clearFilter = () => {
+        setFilterField('');
+        setOptions(getAllOptions(data));
+    };
 
     return (
         <Container class="wrapper">
-        <CustomInput type="text" labelText="Filter" size="40"
+            <CustomInput type="text" labelText="Filter" size="40"
                 id="filter-field" name="filter_field" inputValue={filterField}
                 placeholderText="Filter"
-                onInputChange={setFilterFieldValue}/>
-        <br/>
-        <CustomSelect id="all-options" name="all_options"
-                labelText="All Commands" size="10"
+                onInputChange={setFilterFieldValue} />
+            <CustomButton id="filter-clear" onButtonClick={clearFilter}>
+                Clear
+            </CustomButton>
+            <br />
+            <CustomSelect id="all-options" name="all_options"
+                labelText="All Commands" size="10" width="600px"
+                options={options}
                 onSelectChange={selectionFieldChange}>
-                {data?.map((item) => (
-                    <CustomOption value={item?.key}>
-                        {item?.key} | {item?.data?.description} | {item?.data?.reply}
-                    </CustomOption>
-                ))}
             </CustomSelect>
         </Container>
     )
