@@ -79,27 +79,27 @@ export default function Location() {
             // latitude => :StsDD*MM#
             // longitude => :SgDDD*MM#
             const commands = [{
-                    command: `:St${latitude}#`,
-                    isBoolean: true,
-                    hasResponse: true
-                },
-                {
-                    command: ':Gt#',
-                    isBoolean: false,
-                    hasResponse: true,
-                    terminatorCharacter: '#'
-                },
-                {
-                    command: `:Sg${longitude}#`,
-                    isBoolean: true,
-                    hasResponse: true
-                },
-                {
-                    command: ':Gg#',
-                    isBoolean: false,
-                    hasResponse: true,
-                    terminatorCharacter: '#'
-                }
+                command: `:St${latitude}#`,
+                isBoolean: true,
+                hasResponse: true
+            },
+            {
+                command: ':Gt#',
+                isBoolean: false,
+                hasResponse: true,
+                terminatorCharacter: '#'
+            },
+            {
+                command: `:Sg${longitude}#`,
+                isBoolean: true,
+                hasResponse: true
+            },
+            {
+                command: ':Gg#',
+                isBoolean: false,
+                hasResponse: true,
+                terminatorCharacter: '#'
+            }
             ];
             if (offsetField) {
                 commands.push({
@@ -139,33 +139,51 @@ export default function Location() {
             terminatorCharacter: '#'
         }];
         const results = await daisyChainBooleanCommands(commands);
+        if (results?.length === 3) {
+            const successResults = results.filter((result) => result.startsWith('Command response: '));
+            if (successResults?.length !== 3) {
+                setLatitudeLongitudeError(results);
+                return;
+            }
+            const [
+                latitude,
+                longitude,
+                offset
+            ] = successResults.map(item => item.replace('Command response: ', '').trim());
+            setLatitude(latitude);
+            setLongitude(longitude);
+            setOffsetField(offset);
+            StorageBox.setItem('latitude', latitude);
+            StorageBox.setItem('longitude', longitude);
+            StorageBox.setItem('offset', offset);
+        }
         setLatitudeLongitudeError(results);
     }
 
     return (
         <CustomFieldset legendtext="Location">
-                <CustomInput type="text" labelText="Latitude" size="10"
-                    id="latitude" name="latitude" inputValue={latitude}
-                    placeholderText="+/-xx*yyy"
-                    onInputChange={setField}/>
-                <br/>
-                <br/>
-                NOTE: Longitude uses the opposite sign from the accepted norm, per the LX200 protocol design, if your longitude is -150, use +150 here.
-                <br/>
-                <CustomInput type="text" labelText="Longitude" size="12"
-                    id="longitude" name="longitude" inputValue={longitude}
-                    placeholderText="+/-xxx*yyy"
-                    onInputChange={setField}/>
-                <br/>
-                <br/>
-                <CustomInput type="text" labelText="Enter UTC Offset" size="6"
-                    id="offset" name="offset" inputValue={offsetField}
-                    placeholderText="+/-HH"
-                    onInputChange={setField}/>
-                <ErrorMessage>{latitudeLongitudeError}</ErrorMessage>
-                <br/>
-                <CustomButton id="lat-long" onButtonClick={sendSaveCommand}>Set</CustomButton>
-                <CustomButton id="get-lat-long" onButtonClick={getLatLong}>Get</CustomButton>
-            </CustomFieldset>
+            <CustomInput type="text" labelText="Latitude" size="10"
+                id="latitude" name="latitude" inputValue={latitude}
+                placeholderText="+/-xx*yyy"
+                onInputChange={setField} />
+            <br />
+            <br />
+            NOTE: Longitude uses the opposite sign from the accepted norm, per the LX200 protocol design, if your longitude is -150, use +150 here.
+            <br />
+            <CustomInput type="text" labelText="Longitude" size="12"
+                id="longitude" name="longitude" inputValue={longitude}
+                placeholderText="+/-xxx*yyy"
+                onInputChange={setField} />
+            <br />
+            <br />
+            <CustomInput type="text" labelText="Enter UTC Offset" size="6"
+                id="offset" name="offset" inputValue={offsetField}
+                placeholderText="+/-HH"
+                onInputChange={setField} />
+            <ErrorMessage>{latitudeLongitudeError}</ErrorMessage>
+            <br />
+            <CustomButton id="lat-long" onButtonClick={sendSaveCommand}>Set</CustomButton>
+            <CustomButton id="get-lat-long" onButtonClick={getLatLong}>Get</CustomButton>
+        </CustomFieldset>
     );
 }
