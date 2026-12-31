@@ -6,7 +6,6 @@ import CustomFieldset from 'js/components/base/CustomFieldset.jsx';
 import {
     daisyChainBooleanCommands
 } from 'js/utils/commandUtils.js';
-import StorageBox from "js/storage/StorageBox.js";
 
 const {
     useState,
@@ -30,6 +29,7 @@ export default function HomePark() {
     const [moveToHome, setMoveToHome] = useState(false);
     const [resetHomePosition, setResetHomePosition] = useState(false);
     const [unParkMount, setUnParkMount] = useState(false);
+    const [homeParkErrorMessage, setHomeParkErrorMessage] = useState(null);
 
     const updateHomeParkState = async (event) => {
         const targetId = event.target.id;
@@ -85,7 +85,7 @@ export default function HomePark() {
                 });
                 break;
             default:
-                console.warn('Unknown target ID:', targetId);
+                setHomeParkErrorMessage('Unknown target ID: ' + targetId);
                 break;
         }
         if (commands.length > 0) {
@@ -98,11 +98,11 @@ export default function HomePark() {
                 });
                 const results = await daisyChainBooleanCommands(commands);
                 if (results) {
-
+                    setHomeParkErrorMessage(results);
                 }
             }
             catch (error) {
-                console.error('Error updating home park state:', error);
+                setHomeParkErrorMessage('Error updating home park state: ' + error.message);
             }
         }
     };
@@ -140,6 +140,8 @@ export default function HomePark() {
                 onButtonClick={updateHomeParkState}>
                 Reset Mount Home Position
             </CustomButton>
+            <br />
+            <ErrorMessage>{homeParkErrorMessage}</ErrorMessage>
         </CustomFieldset>
     );
 }
