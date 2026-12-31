@@ -4,7 +4,6 @@ import CustomInput from 'js/components/base/CustomInput.jsx';
 import CustomButton from 'js/components/base/CustomButton.jsx';
 import CustomFieldset from 'js/components/base/CustomFieldset.jsx';
 import CustomSelect from 'js/components/base/CustomSelect.jsx';
-import CustomOption from 'js/components/base/CustomOption.jsx';
 import ErrorMessage from 'js/components/base/ErrorMessage.jsx';
 import {
     sendCommand,
@@ -25,10 +24,13 @@ const {
     useEffect
 } = React;
 
-const STAR_ALIGN = [];
+const STAR_ALIGN = [''];
 const coords = [];
 for (let i = 1; i <= 9; i++) {
-    STAR_ALIGN.push(`:A${i}#`);
+    STAR_ALIGN.push({
+        value: `:A${i}#`,
+        text: `${i}`
+    });
 }
 
 export default function ToggleTracking() {
@@ -36,6 +38,7 @@ export default function ToggleTracking() {
     const [rightAscention, setRightAscention] = useState('');
     const [declination, setDeclination] = useState('');
     const [knownStarList, setKnownStarList] = useState([]);
+    const [knownStarDetails, setKnownStarDetails] = useState(undefined);
     const [errorMsg, setErrorMsg] = useState('');
     const [imageUrl, setImageUrl] = useState('');
     //const [scopeRightAscention, setScopeRightAscention] = useState('');
@@ -52,9 +55,17 @@ export default function ToggleTracking() {
             }
             const [err, results] = await PromiseWrapper(getKnownStarList(latitude, longitude));
             if (results) {
-                setKnownStarList(safeParse(results)?.sort((a, b) => {
+                const formattedResults = safeParse(results)?.sort((a, b) => {
                     return (a.name.localeCompare(b.name));
-                }));
+                }).map(star => {
+                    return {
+                        value: star.name,
+                        text: `${star.name} (Mag: ${star.mag}, RA: ${star.ra}, Dec: ${star.dec}`
+                    };
+                });
+                formattedResults.unshift({ value: '', text: 'Pick A Star' });
+                setKnownStarList(formattedResults);
+                setKnownStarDetails(safeParse(results));
                 return;
             }
             setErrorMsg(err);
@@ -69,7 +80,7 @@ export default function ToggleTracking() {
         }
         const star = targetObj.options[targetObj.selectedIndex].value.trim();
         if (star && star.length > 0) {
-            const starCoords = knownStarList.find(item => item.name === star);
+            const starCoords = knownStarDetails.find(item => item.name === star);
             if (starCoords) {
                 setRightAscention(starCoords.ra);
                 setDeclination(starCoords.dec);
@@ -125,9 +136,9 @@ export default function ToggleTracking() {
             }
         }
     };
-    
+
     const acceptAlign = async () => {
-    
+
         const [err, results] = await PromiseWrapper(sendCommand(':A+#', true, true));
         if (err || results !== 0) {
             setAlignmentError(err || results);
@@ -142,33 +153,19 @@ export default function ToggleTracking() {
     return (
         <CustomFieldset legendtext="Align">
             <CustomSelect id="pick-numberof-stars" name="pick_numberof_stars"
-                labelText="Select Number of Stars"
-                onSelectChange={setAlignNumberValue}>
-                <CustomOption></CustomOption>
-                {STAR_ALIGN?.map((item, index) => (
-                    <CustomOption value={item}>
-                        {index + 1}
-                    </CustomOption>
-                ))}
-            </CustomSelect>
+                labelText="Select Number of Stars" options={STAR_ALIGN}
+                onSelectChange={setAlignNumberValue} />
 
-            <br/>
+            <br />
             <CustomSelect id="pick-star" name="pick_star"
-                labelText="Select A Star"
-                onSelectChange={displayStarRADec}>
-                <CustomOption></CustomOption>
-                {knownStarList?.map((item) => (
-                    <CustomOption value={item.name}>
-                         {item.name} (Mag: {item.mag}, RA: {item.ra}, Dec: {item.dec})
-                    </CustomOption>
-                ))}
-            </CustomSelect>
-            <br/>
-            <section>Star Position: 
-              <br/>
-              <span>RA: {rightAscention}</span>
-              <br/>
-              <span>Dec: {declination}</span> 
+                labelText="Select A Star" options={knownStarList}
+                onSelectChange={displayStarRADec} />
+            <br />
+            <section>Star Position:
+                <br />
+                <span>RA: {rightAscention}</span>
+                <br />
+                <span>Dec: {declination}</span>
             </section>
             {/*<section>Scope Position: 
               <br/>
@@ -176,13 +173,13 @@ export default function ToggleTracking() {
               <br/>
               <span>Dec: {scopeDeclination}</span> 
             </section>*/}
-              <br/> 
+            <br />
 
-              <CustomButton id="align-star" onButtonClick={acceptAlign}>Accept Star Align</CustomButton>
-              {/*{imageUrl && <img src={imageUrl}  alt="Image of a star"/>} 
+            <CustomButton id="align-star" onButtonClick={acceptAlign}>Accept Star Align</CustomButton>
+            {/*{imageUrl && <img src={imageUrl}  alt="Image of a star"/>} 
             
             <CustomButton id="search-coordinates" onButtonClick={getViewOfStar}>Get View</CustomButton>*/}
-            <ErrorMessage>{alignmentError}</ErrorMessage> 
-            </CustomFieldset>
+            <ErrorMessage>{alignmentError}</ErrorMessage>
+        </CustomFieldset>
     );
 }

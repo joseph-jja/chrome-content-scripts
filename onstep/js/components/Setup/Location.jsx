@@ -149,7 +149,7 @@ export default function Location() {
                 latitude,
                 longitude,
                 offset
-            ] = successResults.map(item => item.replace('Command response: ', '').trim());
+            ] = successResults.map(item => item.replace('Command response: ', '').replace('#', '').trim());
             setLatitude(latitude);
             setLongitude(longitude);
             setOffsetField(offset);
